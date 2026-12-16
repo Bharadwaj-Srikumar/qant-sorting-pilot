@@ -35,13 +35,13 @@ sorting executions, reusing the same 24,000 input arrays.
 ### Thematic code organization
 
 The experiment implementation and its runtime validation are in `qant_sorting/`.
-Two evaluation questions are kept conceptually separate.
+The photonic evaluation and the CPU and GPU benchmarks have separate entry points.
 
 #### A. Photonic sorting evaluation
 
 | File | Functions to follow | Question answered |
 |---|---|---|
-| `qant_sorting/comparison.py` | `validate_keys`, `Precision`, `NoisyDifference.__call__` | How does a pair of keys become a noisy comparison? |
+| `qant_sorting/precision.py` and `qant_sorting/comparison.py` | `Precision`, `validate_keys`, `NoisyDifference.__call__` | How does a pair of keys become a noisy comparison? |
 | `qant_sorting/sorters.py` | `compact_bitonic_layers`, `bitonic_sort`, `rank_sort`, `place_ranks` | How do comparison results determine the output order? |
 | `qant_sorting/evaluation.py` | `reference_flags`, `wilson_interval`, `prepare_keys`, `score_saved_order` | How are validity, accuracy, stability, tau and Recall@k calculated? |
 | `qant_sorting/run.py` | Settings, `evaluate_case`, `run`, `main` | How are datasets, noise levels and sorters evaluated? |
@@ -49,7 +49,7 @@ Two evaluation questions are kept conceptually separate.
 | `qant_sorting/sdk.py` | `SdkDifference`, `backend_identity`, `main` | How is subtraction submitted through the Q.ANT CPU SDK? |
 | `qant_sorting/resources.py` | `counts`, `main` | What work and logical data movement does each mapping require? |
 
-The first four files explain the main sorting experiment. The final three add
+The first four rows explain the main sorting experiment. The final three add
 quality analysis, Q.ANT software-integration evidence and resource accounting.
 `qant_sorting/install_sdk.py` is only a setup helper for the official SDK.
 
@@ -72,6 +72,15 @@ python -m qant_sorting.cpu_baseline
 A fresh run writes one `summary.csv`, one `samples.csv`,
 `validation.json` and `metadata.json`. It does not execute the photonic
 sorting sweep or the Q.ANT SDK path.
+
+#### C. Digital GPU baseline
+
+[`gpu_baseline.py`](qant_sorting/gpu_baseline.py) uses a subset of 32 input
+lists, each a permutation of the 256 possible 8-bit values. The timed workload
+repeats these lists to reach the three batch sizes. The [GPU protocol](results/gpu/README.md)
+defines the timing boundaries, validation, NVML measurements and exports.
+The CPU and GPU benchmarks use different workloads and implementations.
+Compare their timing boundaries and batch sizes before interpreting any ratios.
 
 ### Validation of the experimental results
 
@@ -159,7 +168,7 @@ assumed between comparison events, trials and algorithms. In the rank sorter
 this includes both directions and every self-comparison. Physical bias, drift,
 correlation and signal-dependent noise are not calibrated by this model.
 
-The master seed is 20260930. Each trial has its own stream, so changing the batch
+The input and noise seeds are both 20261231. Each trial has its own stream, so changing the batch
 size does not change that trial's draws. Positive η values reuse the same draws
 scaled by η, pairing noise by event position. In Bitonic, an earlier changed
 swap can make a later event compare different records. The diagnostics count
@@ -319,8 +328,8 @@ metrics together with the validity rate.
 From the repository root, after the setup in the [README](README.md):
 
 ```bash
-python -m qant_sorting.run --output-dir results/reproduced
-python -m qant_sorting.quality --results-dir results/reproduced
+python -m qant_sorting.run
+python -m qant_sorting.quality --results-dir results/simulation/reproduced
 ```
 
 The sweep runs 24 datasets × 6 noise levels × 2 algorithms: 288 configurations
@@ -333,9 +342,10 @@ Quality adds `quality_summary.csv`, `quality_recall.csv` and
 `quality_distance.csv.gz`. Its `quality_metadata.json` also includes the
 rescoring checks under `validation`.
 
-Both commands write to `results/reproduced/` by default. Different output groups
-can share this directory, but a command stops if any of its output files already
-exists. Choose a new `--output-dir` when repeating a group.
+New simulation files go to `results/simulation/reproduced/` and quality reports
+go to `results/quality/reproduced/`. Choose another `--output-dir` to repeat a
+run without overwriting existing files. Omitting `--results-dir` scores the
+retained simulation in `results/simulation/`.
 
 The recorded findings are in [recorded results](#4-results). The independent official
 CPU SDK check and conditional hardware accounting are explained in
@@ -380,9 +390,9 @@ python -m qant_sorting.sdk
 
 The installer checks the bundled toolkit archive. Vendor notices remain in
 [`vendor/`](vendor/). Saved integration evidence includes
-[`results/sdk_accuracy.csv`](results/sdk_accuracy.csv), with matching
+[`results/sdk/sdk_accuracy.csv`](results/sdk/sdk_accuracy.csv), with matching
 `sdk_trial_outcomes.npz` and `sdk_metadata.json`. A new run writes these `sdk_`
-files to `results/reproduced/`.
+files to `results/sdk/reproduced/`.
 
 ### 3.2 Native nonlinearity is an execution-boundary question
 
@@ -447,11 +457,11 @@ python -m qant_sorting.resources
 ```
 
 Recorded counts and cap sensitivity are in
-[`resources_counts.csv`](results/resources_counts.csv) and
-[`resources_batch_sensitivity.csv`](results/resources_batch_sensitivity.csv).
-New files use the `resources_` prefix in `results/reproduced/`. The recorded
+[`resources_counts.csv`](results/resources/resources_counts.csv) and
+[`resources_batch_sensitivity.csv`](results/resources/resources_batch_sensitivity.csv).
+New files use the `resources_` prefix in `results/resources/reproduced/`. The recorded
 payload-floor columns use the declared link ceiling in
-[`resources_metadata.json`](results/resources_metadata.json) and exclude
+[`resources_metadata.json`](results/resources/resources_metadata.json) and exclude
 protocol, software, arithmetic and host costs.
 
 ### 3.4 Keep latency and energy conditional
@@ -499,21 +509,20 @@ energy-efficiency verdict, and no established regeneration interval.
 ## 4. Results
 
 The canonical algorithms are Bitonic and full N×N rank sorting, including
-independent directed cells and self-comparisons. The following are recorded
-simulation and CPU integration results. The Gaussian noise and signed
+independent directed cells and self-comparisons. The simulation and CPU integration results below use seed **20261231**. The Gaussian noise and signed
 quantization are declared assumptions, detailed in [method and noise model](#2-method-and-noise-model).
 
 ### 4.1 Whole-array correctness
 
 Each cell is **Bitonic / Rank** (%), from 1,000 saved inputs per setting.
-Source: [`results/simulation_accuracy.csv`](results/simulation_accuracy.csv).
+Source: [`results/simulation/simulation_accuracy.csv`](results/simulation/simulation_accuracy.csv).
 
 | Setting | η=0 | .05 | .10 | .15 | .20 | .25 |
 |---|---:|---:|---:|---:|---:|---:|
-| 4-bit, N=16, distinct | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 99.6 / 97.9 | 95.5 / 82.1 | 84.3 / 49.5 |
-| 4-bit, N=16, duplicates allowed | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 99.6 / 97.7 | 95.1 / 75.5 | 87.9 / 35.2 |
-| 8-bit, N=256, distinct | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 93.9 / 81.2 | 44.7 / 3.5 | 5.9 / 0.0 |
-| 8-bit, N=256, duplicates allowed | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 95.5 / 72.4 | 54.8 / 1.2 | 10.4 / 0.0 |
+| 4-bit, N=16, distinct | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 99.5 / 98.4 | 95.2 / 81.2 | 84.4 / 50.4 |
+| 4-bit, N=16, duplicates allowed | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 99.9 / 98.3 | 96.0 / 77.2 | 88.7 / 37.2 |
+| 8-bit, N=256, distinct | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 94.1 / 79.9 | 41.6 / 3.1 | 4.9 / 0.0 |
+| 8-bit, N=256, duplicates allowed | 100.0 / 100.0 | 100.0 / 100.0 | 100.0 / 100.0 | 97.0 / 71.8 | 52.9 / 0.7 | 10.8 / 0.0 |
 
 The sweep contains **288 configurations and 288,000 sorts**, reusing 24,000
 input arrays. At η=0, all 48,000 sorts are valid, correct and stable. Full outputs,
@@ -527,9 +536,9 @@ At **8 bits, N=256 and η=.25**, counts per 1,000 trials are:
 
 | Inputs | Algorithm | Valid | Correct | Stable |
 |---|---|---:|---:|---:|
-| Distinct | Bitonic | 1,000 | 59 | 59 |
+| Distinct | Bitonic | 1,000 | 49 | 49 |
 | Distinct | Rank | 0 | 0 | 0 |
-| Duplicates allowed | Bitonic | 1,000 | 104 | 5 |
+| Duplicates allowed | Bitonic | 1,000 | 108 | 9 |
 | Duplicates allowed | Rank | 0 | 0 | 0 |
 
 Bitonic preserves records through swaps even when ordering fails. Rank failures
@@ -540,14 +549,14 @@ For the same condition, Bitonic's means over valid outputs are:
 
 | Inputs | τ-b | τ-b ceiling | Key-normalized τ | Stable-ID Recall@10 | Tie-neutral Recall@10 |
 |---|---:|---:|---:|---:|---:|
-| Distinct | 0.999826 | 1.000000 | 0.999826 | 0.9988 | 0.9988 |
-| Duplicates allowed | 0.997888 | 0.998046 | 0.999841 | 0.9978 | 0.9985 |
+| Distinct | 0.999822 | 1.000000 | 0.999822 | 0.9994 | 0.9994 |
+| Duplicates allowed | 0.997885 | 0.998046 | 0.999839 | 0.9978 | 0.9987 |
 
-Mean inversion counts are 2.847 and 2.584, respectively. High partial ordering
+Mean inversion counts are 2.902 and 2.621, respectively. High partial ordering
 quality can coexist with low whole-sort accuracy. Standard τ-b has a lower
 ceiling with tied keys; the separately reported normalization makes this
-explicit. Sources: [`quality_summary.csv`](results/quality_summary.csv)
-and [`quality_recall.csv`](results/quality_recall.csv).
+explicit. Sources: [`quality_summary.csv`](results/quality/quality_summary.csv)
+and [`quality_recall.csv`](results/quality/quality_recall.csv).
 
 Rank has no valid outputs in either of these settings, so its conditional τ and
 recall are undefined, shown as blank CSV fields. Both recall variants with
@@ -556,105 +565,58 @@ recall coincide because every output is valid. Recall selects the largest keys;
 Recall@N checks record preservation only. The formulas and denominators are in
 [method and noise model](#2-method-and-noise-model).
 
-### 4.3 Fresh CPU baseline (7 November 2026)
+### 4.3 Digital CPU baseline
 
-The digital CPU baseline was measured on the same 24 thesis datasets
-(24,000 unique arrays) using stable NumPy `argsort` followed by
-`take_along_axis`. The retained run passed the stable-sorting checks and used
-the exact canonical input archive SHA-256
-`79efbd1ee270242cc122d8f9e1848fe07a85077bcf310324b27dd60f8faf11da`.
+[The CPU benchmark](results/cpu/) used all 24,000 input lists with the
+seed-20261231 archive. Its SHA-256 is
+`2c95d1606cf97608f19f254dae514aa414be24d3f140783940fc1bf4ee253049`.
+The run checked record preservation, sorted values and stable ties for both
+storage types. The timed operation includes stable NumPy `argsort` and
+`take_along_axis`. Input loading, conversion and validation happen outside
+the timed operation.
 
-The timed region contains stable sorting, index allocation and value gathering.
-File loading, dtype conversion, correctness validation and result writing are
-outside the timed region. The run covers 192 configurations and generated 1,728
-timing samples.
-
-Environment: AMD EPYC 9V74, Python 3.13.5, NumPy 2.3.5, five visible logical
-CPUs with a cgroup quota equivalent to four CPU-time units.
-
-For 8-bit distinct keys at N=256:
+The [metadata](results/cpu/metadata.json) identifies the host as an AMD EPYC
+9V74 running Python 3.12.16 and NumPy 2.3.5. The [summary](results/cpu/summary.csv)
+contains 192 configurations. The [raw timing table](results/cpu/samples.csv)
+contains nine samples per configuration. Here are the timings for distinct
+8-bit keys at N=256.
 
 | Storage dtype | Lists per call | Median time per call | Amortized time per list | Relative IQR |
 |---|---:|---:|---:|---:|
-| int64 | 1 | 11.74 µs | 11.74 µs | 2.6% |
-| int64 | 1,000 | 7.894 ms | 7.89 µs | 4.6% |
-| uint8 | 1 | 5.44 µs | 5.44 µs | 8.6% |
-| uint8 | 1,000 | 1.380 ms | 1.38 µs | 2.0% |
+| int64 | 1 | 11.69 µs | 11.69 µs | 2.8% |
+| int64 | 1,000 | 8.066 ms | 8.07 µs | 3.8% |
+| uint8 | 1 | 5.37 µs | 5.37 µs | 2.7% |
+| uint8 | 1,000 | 1.334 ms | 1.33 µs | 2.7% |
 
-These are platform-specific CPU measurements, not a universal CPU lower bound.
-The GPU baseline remains open. The retained evidence is in
-[`results/cpu_baseline_20261107/`](results/cpu_baseline_20261107/) as one
-`summary.csv`, concise validation and metadata.
-
-Reproduce independently with:
-
-```bash
-python -m qant_sorting.cpu_baseline
-```
-
-The current simplified benchmark keeps the same sorting operation and benchmark
-settings as the retained run; it was separately test-run successfully against
-the exact canonical input archive.
+Timings are specific to this environment. The relative IQR indicates how
+much the measurements varied across repeats. The [November CPU run](results/cpu/seed_20260930/)
+uses the previous corpus and retains its own measurement metadata.
 
 ### 4.4 Evidence and reproduction
 
-The retained photonic evaluation files are directly in [`results/`](results/),
-grouped by prefix:
-
-| Filename prefix | What it supports | Command |
+| Directory | Contents | Command |
 |---|---|---|
-| `simulation_` | 288,000 synthetic full-sort outcomes, counts and uncertainty | `python -m qant_sorting.run` |
-| `quality_` | Independent rescoring of every saved outcome; τ, inversions, key-distance errors and both Recall@k variants | `python -m qant_sorting.quality` |
-| `sdk_` | Official CPU SDK check: 65,792 ordered pairs and 48,000 correct, stable full sorts | `python -m qant_sorting.sdk` |
-| `resources_` | Pair/call counts, logical bytes and conditional capacity trade-offs | `python -m qant_sorting.resources` |
+| [quality](results/quality/) | Kendall metrics, inversion rates, both recall definitions and validation | `python -m qant_sorting.quality` |
+| [resources](results/resources/) | Pair, submission and byte counts plus capacity trade-offs | `python -m qant_sorting.resources` |
+| [sdk](results/sdk/) | Exhaustive key pairs and full sorts on the Q.ANT CPU backend | `python -m qant_sorting.sdk` |
+| [simulation](results/simulation/) | Accuracy, record IDs, validity, correctness and stability flags | `python -m qant_sorting.run` |
+| [cpu](results/cpu/) | Stable NumPy baseline, timing samples and validation | `python -m qant_sorting.cpu_baseline` |
+| [gpu](results/gpu/) | Protocol for the physical RTX 4070 run, pending hardware access | `python -m qant_sorting.gpu_baseline` |
 
-The core photonic-evaluation evidence remains grouped by prefix below. The fresh CPU baseline is intentionally kept in its own dated directory and is not counted as part of these core files:
+The simulation, quality, SDK and resource groups contain seven tables, two
+NPZ archives and four metadata files. Quality summaries describe a setting.
+Recall rows add the cutoff k. Key-distance rows add the absolute key gap.
+The quality command checks the source fingerprints, archive membership,
+individual flags and counts. It scores saved orders without running any sorters.
 
-The 13 core files comprise seven tables, two raw archives and four metadata
-files:
-
-| File in `results/` | Purpose |
-|---|---|
-| `simulation_accuracy.csv` | One row per setting: full-sort accuracy, validity/stability counts, confidence intervals and comparison diagnostics |
-| `simulation_trial_outcomes.npz` | Record IDs and validity/correctness/stability flags for every simulation trial; used for rescoring |
-| `quality_summary.csv` | One row per setting: validity, correctness, stability, Kendall metrics and inversion statistics |
-| `quality_recall.csv` | One row per setting and k: both recall conventions, valid-output statistics and all-trial utility |
-| `quality_distance.csv.gz` | One row per setting and key gap: pair counts, inversions and inversion rate |
-| `sdk_accuracy.csv` | One row per setting: SDK correctness/stability, pair/API-call counts and logical bytes |
-| `sdk_trial_outcomes.npz` | Record IDs and validity/correctness/stability flags for every SDK trial |
-| `resources_counts.csv` | One row per mapping and N: pair/call counts, logical bytes and conditional transfer floors |
-| `resources_batch_sensitivity.csv` | One row per N and pair cap: calls per mapping and conditional overhead threshold |
-| Four `*_metadata.json` files | One per command: settings, recorded provenance and assumptions; checks and failure examples where applicable |
-
-The tables use different row units: summaries describe one setting, recall adds
-k, and key-gap statistics add the distance. Separate tables avoid repeating
-summary values for every cutoff or key gap.
-
-Quality evaluation performs no new sorts. It verifies the saved flags and
-trial, validity, correctness and stability totals for every case in the selected
-accuracy CSV, rejecting missing or unexpected archive members. By default,
-it reads the retained `simulation_` files in `results/`. To score a fresh main
-run, use `--results-dir results/reproduced`; its `quality_` output files can
-share that directory with the simulation files.
-The SDK control adds neither Gaussian noise nor the simulation's extra signed
-quantizer; setup and its execution boundary are in [hardware mapping and resource costs](#3-hardware-mapping-and-resource-costs).
+Each command writes to its own `reproduced/` directory. The [README](README.md)
+gives the commands for scoring a fresh simulation and setting up the SDK.
+The historical `seed_20260930/` directories contain the earlier evidence and
+its original provenance. The corresponding [input archive](data/inputs_20260930.npz)
+is preserved separately. The previous revision's reproduction check on
+2026-11-04 applies to that earlier experiment.
 
 At N=256, rank uses 65,536 pair differences against Bitonic's 4,608. A sufficiently
-large submission can contain the rank matrix; Bitonic has 36 dependent layers.
-Capacity, data movement and electronic work therefore matter to any physical
-comparison. These logical counts and the SDK CPU check establish no measured
-photonic speed or energy advantage.
-
-New simulation, quality, SDK and resource runs default to `results/reproduced/`
-and use the same filename prefixes. The CPU baseline defaults to
-`results/cpu_baseline_reproduced/`.
-Retained metadata keeps its original generation environment, source hashes and
-recorded filenames and paths, which can differ from the current layout. The
-main-run duration records simulation execution time, not a hardware latency
-benchmark.
-
-The full rerun on 2026-11-04 using Python 3.12, NumPy 2.3.5 and the official
-Q.ANT 2.3.1 CPU backend reproduced all seven numerical result tables and both
-NPZ archives byte-for-byte after the implementation optimizations. The retained
-result files and their original provenance were preserved; rerun metadata records
-its own source hashes, paths and execution times.
+large submission can contain the rank matrix. Bitonic has 36 dependent layers.
+These logical counts and the SDK CPU check establish no measured photonic
+speed or energy advantage.

@@ -1,0 +1,47 @@
+{
+  "sdk_version": "2.3.1",
+  "driver_info": "cpu-backend;commit:none;",
+  "created_at_utc": "2026-12-16T12:41:35.024179+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependency_versions": {
+    "qant-native-computing-toolkit": "2.3.1",
+    "numpy": "2.3.5",
+    "ml-dtypes": "0.7.0",
+    "cffi": "1.17.1",
+    "pycparser": "3.12"
+  },
+  "input_seed": 20261231,
+  "inputs_sha256": "2c95d1606cf97608f19f254dae514aa414be24d3f140783940fc1bf4ee253049",
+  "configurations": 48,
+  "executions": 48000,
+  "outcome_arrays": 96,
+  "exhaustive_pair_counts": {
+    "4": 256,
+    "8": 65536
+  },
+  "all_outputs_valid_correct_stable": true,
+  "pair_and_api_counts_checked": true,
+  "hardware_executed": false,
+  "added_noise": false,
+  "extra_quantizer": false,
+  "sdk_dtype": "bfloat16",
+  "rank": "The SDK computes all N*N differences including the diagonal. The host uses a one-key-step threshold below the diagonal and zero elsewhere, then sums column votes and subtracts one.",
+  "logical_payload_rule": "Count two BF16 features and one BF16 output per pair and two BF16 weights per API call.",
+  "scope": "CPU software integration only. The hardware_executed flag refers to physical Q.ANT NPU execution. No NPU timing, optical noise, energy or physical bus traffic is measured.",
+  "source_sha256": {
+    "qant_sorting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qant_sorting/comparison.py": "245c6b0512440e9bdcf069c6783f6b5635871323c43526e0997cc54d0ab4a95a",
+    "qant_sorting/cpu_baseline.py": "44cdb25b2fefd917d9bab8c6f5648b963bed598eba10d7ae9d78ec3700782056",
+    "qant_sorting/evaluation.py": "d424e4107e416fc825302fa1efaa8aefe3ef248d683a3dbbed99086be364ef36",
+    "qant_sorting/gpu_baseline.py": "005a30c5ddd6cf942ba58210ddb09977d3d9cda0cac83ab332d297da8d435317",
+    "qant_sorting/install_sdk.py": "c229b51415cef553174f34a410b47905c538c1c15a728bd86cf0c0298b6c3cde",
+    "qant_sorting/precision.py": "e9c57375babd6f2a9bf8c3ca97577ab0229095259d94015c443ac4c4437d209f",
+    "qant_sorting/quality.py": "15adff61478c8967c0664bcd1d4ea23c3eca066ee5e40e81e03d4a2481b74b3a",
+    "qant_sorting/resources.py": "a129f2aca96dcdf69852a34dbaa1a253e4d001798a62fc9571dcf34a67432b8e",
+    "qant_sorting/run.py": "7075f2f80da7222cd864baccbfc24cf712c175ea0266e23d799e21606d21df68",
+    "qant_sorting/sdk.py": "be5ecca6c8f8bb54a643e1840d06002fe78e57c763cbc969caf20243b7a39510",
+    "qant_sorting/sorters.py": "4b85cb655c742894961d83f082f36b335f9d209190cdc94e450d36d4e77643a9"
+  },
+  "outputs_sha256": "1d7206438238feace7f1501b2ba7914810ebb9758d340e0abd9999bab7e5b5fb"
+}

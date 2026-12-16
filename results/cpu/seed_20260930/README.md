@@ -9,20 +9,20 @@ standalone CPU sorting baseline. It is intentionally separate from the main
 - Run ID: `cpu_baseline_20261107`
 - Input corpus SHA-256:
   `79efbd1ee270242cc122d8f9e1848fe07a85077bcf310324b27dd60f8faf11da`
-- 24 datasets / 24,000 unique input arrays
+- 24 datasets / 24,000 stored input arrays
 - 2 storage dtypes × 4 batch sizes = 192 configurations
 - 9 repeated timing samples per configuration = 1,728 measured samples
 - All correctness, record-preservation and stability checks passed
-- The input archive checksum matched the declared thesis corpus
+- The input archive checksum matched the seed-20260930 corpus at [inputs_20260930.npz](../../../data/inputs_20260930.npz)
 
 The benchmark code is integrated into the main package at
-[`qant_sorting/cpu_baseline.py`](../../qant_sorting/cpu_baseline.py). It remains a
+[`qant_sorting/cpu_baseline.py`](../../../qant_sorting/cpu_baseline.py). It remains a
 separate digital-performance theme and does not call the photonic noise/SDK path.
 
 The retained timing metadata keeps the exact source hash from the measurement
 run. The current benchmark was subsequently simplified without changing the
 measured operation or benchmark settings; the simplified code has also been
-test-run successfully against the exact canonical input archive.
+test-run successfully against the original input archive. The current benchmark uses seed 20261231.
 
 ## Retained files
 
@@ -47,4 +47,4 @@ raw timing samples are regenerated when the benchmark is rerun.
 The retained environment was an AMD EPYC 9V74 host with Python 3.13.5 and
 NumPy 2.3.5. These are platform-specific CPU measurements. They are not an NPU
 measurement, not an energy benchmark, and not evidence of photonic speedup.
-The GPU baseline remains open.
+For the separate GPU protocol, see [gpu_baseline](../../gpu/README.md).

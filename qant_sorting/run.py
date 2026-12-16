@@ -10,16 +10,20 @@ from pathlib import Path
 
 import numpy as np
 
-from qant_sorting.comparison import NoisyDifference, Precision, validate_keys
+from qant_sorting.comparison import NoisyDifference, validate_keys
 from qant_sorting.evaluation import reference_flags, wilson_interval
+from qant_sorting.precision import Precision
 from qant_sorting.sorters import bitonic_sort, rank_sort
 
-
 ROOT = Path(__file__).resolve().parents[1]
-INPUT_SHA256 = "79efbd1ee270242cc122d8f9e1848fe07a85077bcf310324b27dd60f8faf11da"
-REFERENCE = ROOT / "results"
+
+# Keep the production corpus and trial-level noise streams reproducible.
+INPUT_SEED = 20261231
+NOISE_MASTER_SEED = 20261231
+MASTER_SEED = NOISE_MASTER_SEED  # Original public name.
+INPUT_SHA256 = "2c95d1606cf97608f19f254dae514aa414be24d3f140783940fc1bf4ee253049"
+REFERENCE = ROOT / "results" / "simulation"
 ETA_VALUES = (0.0, 0.05, 0.10, 0.15, 0.20, 0.25)
-MASTER_SEED = 20260930
 MAPPINGS = {
     "Pipelined bitonic adaptation": (bitonic_sort, 1),
     "Louri full-matrix rank": (rank_sort, 2),
@@ -27,15 +31,16 @@ MAPPINGS = {
 
 
 def file_hash(path):
-    """Return a file's SHA-256 fingerprint for reproducibility checks."""
+    """Return the SHA-256 fingerprint of a file."""
     with Path(path).open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def write_csv(path, rows):
-    """Write dictionaries as CSV records, using the first row's keys as columns."""
+    """Write dictionaries as CSV rows using the first row's keys as columns."""
     if not rows:
         raise ValueError("Cannot infer CSV columns from an empty record list")
+
     with Path(path).open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -46,46 +51,82 @@ def prepare_output_directory(directory, filenames):
     """Create an output directory and reject files that would be overwritten."""
     directory = Path(directory).resolve()
     directory.mkdir(parents=True, exist_ok=True)
+
+    # Check whether any of the intended output files already exist.
     existing = [name for name in filenames if (directory / name).exists()]
+
+    # Prevent overwriting previous experimental results.
     if existing:
-        raise ValueError("Output files already exist: " + ", ".join(existing)
-                         + ". Choose a different --output-dir.")
+        raise ValueError(
+            "Output files already exist: "
+            + ", ".join(existing)
+            + ". Choose a different --output-dir."
+        )
+
     return directory
 
 
 def source_hashes():
-    """Record the implementation files used to produce this run's results."""
+    """Return the fingerprint of each Python file in the sorting package."""
     hashes = {}
+    # Finds Python files inside qant_sorting and its subfolders.
+    # sorted() puts those paths in a predictable order.
     for path in sorted((ROOT / "qant_sorting").rglob("*.py")):
-        hashes[str(path.relative_to(ROOT))] = file_hash(path)
+        # Use the same relative path separator on Windows and Linux.
+        relative_path = path.relative_to(ROOT).as_posix()
+        hashes[relative_path] = file_hash(path)
     return hashes
 
 
 def evaluate_case(data, precision, eta, sort, seed_context, batch_size):
-    """Sort one dataset at one noise level; return flags, IDs and diagnostics.
-
-    Rows of data are independent trials. Absolute trial IDs keep their seeded
-    noise streams consistent when batch_size changes.
-    """
+    """Sort one case and collect per-trial flags, record IDs and diagnostics."""
+    # Limit the batch size for Rank Sort because its comparison
+    # matrix grows quadratically with the input length.
     if sort is rank_sort:
-        batch_size = min(batch_size, max(1, 1_000_000 // data.shape[1]**2))
+        # Each input row needs n² comparisons in the Rank matrix.
+        n = data.shape[1]
+        batch_size = min(batch_size, max(1, 1_000_000 // (n * n)))
+
+    # Initialize counters for aggregating comparison diagnostics.
     totals = dict.fromkeys(NoisyDifference.counter_names, 0)
-    flags, indices = [], []
+    flags = []
+    indices = []
     first_failure = None
+
+    # Process the dataset in batches to limit memory consumption.
     for start in range(0, len(data), batch_size):
         stop = min(start + batch_size, len(data))
         batch = data[start:stop]
-        difference = NoisyDifference(precision, eta, seed_context, range(start, stop))
+
+        # Use absolute trial IDs to keep noise generation reproducible
+        # and independent of the selected batch size.
+        difference = NoisyDifference(
+            precision,
+            eta=eta,
+            seed_context=seed_context,
+            trial_ids=range(start, stop),
+        )
+
+        # Rank Sort additionally requires a bias for resolving equal keys.
         if sort is rank_sort:
             result = rank_sort(batch, difference, bias_step=precision.delta_in)
         else:
             result = sort(batch, difference)
+
+        # Evaluate each sorting output against the digital reference.
         batch_flags = reference_flags(batch, result)
+
+        # Retain evaluation and original record IDs
+        # for subsequent independent quality analysis.
         flags.append(batch_flags)
         indices.append(result[1])
+
+        # Accumulate comparison diagnostics across all batches.
         for name in totals:
             totals[name] += getattr(difference, name)
 
+        # Preserve the first incorrect sorting output as an example
+        # for investigating sorting failures.
         if first_failure is None and np.any(~batch_flags[:, 1]):
             i = int(np.flatnonzero(~batch_flags[:, 1])[0])
             first_failure = {
@@ -95,117 +136,262 @@ def evaluate_case(data, precision, eta, sort, seed_context, batch_size):
                 "indices": result[1][i].tolist(),
                 "valid": bool(batch_flags[i, 0]),
             }
+    # Combine the batch results into one complete experimental case.
     return np.concatenate(flags), np.concatenate(indices), totals, first_failure
 
 
 def run(output_directory, batch_size):
-    """Evaluate 24 datasets at six noise levels with both sorting algorithms.
+    """Evaluate every saved dataset with both sorters at all six noise levels."""
 
-    Each dataset contains 1,000 input arrays: 288 configurations yield 288,000
-    sorting executions. Save per-trial orders, summary counts and run metadata.
-    """
     if batch_size < 1:
         raise ValueError("batch_size must be positive")
-    output_directory = output_directory.resolve()
-    if output_directory == REFERENCE.resolve() and REFERENCE.exists():
-        raise ValueError("Choose a separate output directory; the reference is immutable")
-    output_directory = prepare_output_directory(output_directory, (
-        "simulation_accuracy.csv", "simulation_trial_outcomes.npz",
-        "simulation_metadata.json",
-    ))
-    input_path = ROOT / "data/inputs.npz"
+
+    input_path = ROOT / "data" / "inputs.npz"
+
+    # Verify that the experiment uses the original production corpus.
+    # All sorters and noise levels must receive identical input data.
     if file_hash(input_path) != INPUT_SHA256:
-        raise ValueError("Saved input corpus checksum differs from the agreed experiment")
+        raise ValueError("Input file differs from the production corpus")
+
+    # Keep the retained results separate even if an individual file is missing.
+    if Path(output_directory).resolve() in (
+        REFERENCE.resolve(),
+        REFERENCE.parent.resolve(),
+    ):
+        raise ValueError("Choose a separate output directory for the new evaluation")
+
+    # Prepare the output directory without overwriting existing results.
+    accuracy_file = "simulation_accuracy.csv"
+    outcomes_file = "simulation_trial_outcomes.npz"
+    metadata_file = "simulation_metadata.json"
+
+    folder = prepare_output_directory(
+        output_directory, [accuracy_file, outcomes_file, metadata_file]
+    )
 
     started = time.perf_counter()
-    rows, saved, failures = [], {}, []
-    with np.load(input_path) as corpus:
+    # Keep results from every dataset in the same CSV and NPZ.
+    # Collect aggregate results, individual sorting outcomes,
+    # and examples of sorting failures separately.
+    rows = []
+    saved = {}
+    failures = []
+
+    # Assign numerical identifiers to the input families for noise generation.
+    family_ids = {"distinct": 0, "duplicates_allowed": 1}
+
+    # 1. Load and prepare each of the 24 input datasets.
+    with np.load(input_path, allow_pickle=False) as corpus:
         for dataset in corpus.files:
+            # Extract the key precision, list length and input family
+            # from the dataset name.
             bit_tag, n_tag, family = dataset.split("_", 2)
-            bits, n = int(bit_tag[1:]), int(n_tag[1:])
+            bits = int(bit_tag[1:])
+            n = int(n_tag[1:])
+            family_id = family_ids[family]
+
+            # Use matching key, input and output precision.
             precision = Precision(key_bits=bits, input_bits=bits, output_bits=bits)
-            data = validate_keys(corpus[dataset], bits)
+            data = validate_keys(corpus[dataset], key_bits=bits)
+
+            # Verify that the actual list length matches the dataset name.
+            if data.shape[1] != n:
+                raise ValueError(f"List length does not match dataset name: {dataset}")
+
+            trials = len(data)
+
+            # Record the fingerprint of the individual dataset.
             input_hash = hashlib.sha256(data.tobytes()).hexdigest()
-            family_id = 0 if family == "distinct" else 1
+
+            # 2. Evaluate each dataset at all six noise levels
+            # using both sorting algorithms.
             for eta in ETA_VALUES:
+                # Distinguish noiseless and noisy experimental conditions.
+                # All positive noise levels share the same mode ID.
+                mode_id = 1 if eta == 0 else 2
+
                 for name, (sort, stream_id) in MAPPINGS.items():
-                    mode_id = 1 if eta == 0 else 2
-                    context = [MASTER_SEED, bits, bits, bits, n, family_id, mode_id, stream_id]
-                    flags, indices, totals, first = evaluate_case(
-                        data, precision, eta, sort, context, batch_size
-                    )
-                    counts = flags.sum(axis=0).astype(int)
-                    low, high = wilson_interval(int(counts[1]), len(data))
-                    row = dict(
-                        mapping=name, key_bits=precision.key_bits,
-                        input_bits=precision.input_bits, output_bits=precision.output_bits,
-                        n=n, family=family, eta=eta,
-                        delta_in=precision.delta_in, delta_out=precision.delta_out,
-                        sigma=eta * precision.delta_out, trials=len(data),
-                        valid_outputs=int(counts[0]), correct_sorts=int(counts[1]),
-                        stable_sorts=int(counts[2]), accuracy=float(counts[1] / len(data)),
-                        ci95_low=low, ci95_high=high,
-                        invalid_outputs=int(len(data) - counts[0]), **totals,
-                        seed_context=json.dumps(context),
-                        input_sha256=input_hash,
+                    # Derive reproducible noise streams from the experimental
+                    # configuration and the selected sorting algorithm.
+                    # Positive eta values reuse the underlying random draws
+                    # while changing the noise magnitude.
+                    seed_context = [
+                        NOISE_MASTER_SEED,
+                        bits,
+                        bits,
+                        bits,
+                        n,
+                        family_id,
+                        mode_id,
+                        stream_id,
+                    ]
+
+                    # Execute and evaluate all 1,000 input lists
+                    # belonging to the current experimental configuration.
+                    flags, indices, totals, first_failure = evaluate_case(
+                        data=data,
+                        precision=precision,
+                        eta=eta,
+                        sort=sort,
+                        seed_context=seed_context,
+                        batch_size=batch_size,
                     )
 
-                    m = n.bit_length() - 1
-                    expected_pairs = n * m * (m + 1) // 4 if stream_id == 1 else n * n
-                    if totals["comparisons"] != len(data) * expected_pairs:
-                        raise AssertionError("Comparison count differs from the algorithm")
-                    if eta == 0 and not flags.all():
-                        raise AssertionError("A noiseless sort failed")
-
+                    # Construct a unique identifier for the experimental case
+                    # to retrieve its saved outputs during quality analysis.
                     noise_tag = "zero" if eta == 0 else f"noise{round(eta * 100):03d}"
                     mapping_tag = "bitonic" if stream_id == 1 else "rank"
                     case = f"{dataset}_{noise_tag}_{mapping_tag}"
-                    saved[case + "_flags"] = flags
-                    saved[case + "_indices"] = indices.astype(np.int16)
-                    if first:
-                        failures.append(dict(case=case, **first))
-                    rows.append(row)
+
+                    # 3. Validate the experimental results.
+
+                    # Calculate the theoretical comparison count per list:
+                    # Bitonic: N * log2(N) * (log2(N) + 1) / 4
+                    # Rank: N², including directed and self-comparisons.
+                    m = n.bit_length() - 1
+                    pairs_per_list = n * m * (m + 1) // 4 if stream_id == 1 else n * n
+
+                    # Verify that the actual comparison count matches
+                    # the expected count across all input lists.
+                    if totals["comparisons"] != trials * pairs_per_list:
+                        raise AssertionError(f"Unexpected comparison count: {case}")
+
+                    # Every noiseless output must be valid, correct and stable.
+                    # This serves as a functional control for both sorters.
+                    if eta == 0 and not flags.all():
+                        raise AssertionError(f"Noiseless sort failed: {case}")
+
+                    # 4. Preserve individual sorting outcomes.
+                    # Save the three evaluation flags and original record IDs
+                    # for every trial to enable independent quality analysis.
+                    saved[f"{case}_flags"] = flags
+
+                    # Use int16 to reduce storage requirements while supporting
+                    # all record IDs and the -1 marker for invalid outputs.
+                    saved[f"{case}_indices"] = indices.astype(np.int16)
+
+                    # Retain the first incorrect output as a concrete
+                    # example for investigating sorting failures.
+                    if first_failure is not None:
+                        failures.append({"case": case, **first_failure})
+
+                    # 5. Aggregate the results of the experimental case.
+
+                    # Count valid, correct and stable outputs across all trials.
+                    valid, correct, stable = flags.sum(axis=0).tolist()
+
+                    # Calculate the 95% Wilson confidence interval
+                    # for the observed whole-list sorting accuracy.
+                    low, high = wilson_interval(correct, trials)
+
+                    # Store experimental parameters, quality metrics,
+                    # comparison diagnostics and reproducibility information.
+                    rows.append(
+                        {
+                            "dataset": dataset,
+                            "mapping": name,
+                            "key_bits": bits,
+                            "input_bits": precision.input_bits,
+                            "output_bits": precision.output_bits,
+                            "n": n,
+                            "family": family,
+                            "eta": eta,
+                            "delta_in": precision.delta_in,
+                            "delta_out": precision.delta_out,
+                            "sigma": eta * precision.delta_out,
+                            "trials": trials,
+                            "valid_outputs": valid,
+                            "correct_sorts": correct,
+                            "stable_sorts": stable,
+                            "invalid_outputs": trials - valid,
+                            "accuracy": correct / trials,
+                            "ci95_low": low,
+                            "ci95_high": high,
+                            "input_seed": INPUT_SEED,
+                            "noise_master_seed": NOISE_MASTER_SEED,
+                            "seed_context": json.dumps(seed_context),
+                            "input_sha256": input_hash,
+                            **totals,
+                        }
+                    )
+
             print(f"{dataset}: complete", flush=True)
+    # 6. Save aggregate results and individual sorting outcomes.
+    write_csv(folder / accuracy_file, rows)
+    np.savez_compressed(folder / outcomes_file, **saved)
 
-    write_csv(output_directory / "simulation_accuracy.csv", rows)
-    np.savez_compressed(output_directory / "simulation_trial_outcomes.npz", **saved)
+    # Calculate the total number of sorting executions
+    # across all experimental configurations.
+    executions = sum(row["trials"] for row in rows)
 
-    validation = dict(
-        configurations=len(rows),
-        comparison_counts_checked=True,
-        noiseless_outputs_valid_correct_stable=True,
-        noiseless_sort_executions=sum(r["trials"] for r in rows if r["eta"] == 0),
-    )
-    metadata = dict(
-        revision="thesis_full_matrix_20261024",
-        rank_algorithm="Full N*N rank matrix including measured diagonal",
-        rank_bias="Subtract delta_in below diagonal AFTER output quantization; exact >=0 threshold and column sum",
-        rows=len(rows), executions=sum(row["trials"] for row in rows),
-        input_master_seed=MASTER_SEED, eta_values=list(ETA_VALUES),
-        batch_size=batch_size, inputs_sha256=INPUT_SHA256,
-        python=platform.python_version(), numpy=np.__version__,
-        elapsed_seconds=time.perf_counter() - started,
-        hardware_executed=False, sdk_noise_model=False,
-        noise=(
-            "Independent Gaussian draws for every directed matrix cell INCLUDING the diagonal "
-            "and between mappings; paired streams across positive eta levels. "
-            "Assumed, not physical calibration."
+    # 7. Record experimental settings, input and source code fingerprints,
+    # software version and failure examples for reproducibility.
+    metadata = {
+        "revision": "thesis_full_matrix_seed_20261231",
+        "rank_algorithm": "Full N*N rank matrix including measured diagonal",
+        "rank_bias": "Apply delta_in below the diagonal after output quantization, then sum the threshold votes by column.",
+        "hardware_executed": False,
+        "sdk_noise_model": False,
+        "noise": (
+            "Independent Gaussian draws for every directed matrix cell including the diagonal "
+            "and between mappings. Positive eta levels share the same random draws. "
+            "The noise model assumes no physical calibration."
         ),
-        timing="Run duration only; not a hardware latency or sorting performance benchmark.",
-        source_sha256=source_hashes(),
-        **validation,
-        failure_examples=failures,
+        "timing": "Elapsed time covers the simulation and output writing only.",
+        "elapsed_seconds": time.perf_counter() - started,
+        "comparison_counts_checked": True,
+        "noiseless_outputs_valid_correct_stable": True,
+        "noiseless_sort_executions": sum(r["trials"] for r in rows if r["eta"] == 0),
+        "rows": len(rows),
+        "configurations": len(rows),
+        "executions": executions,
+        "input_master_seed": INPUT_SEED,
+        "input_seed": INPUT_SEED,
+        "noise_master_seed": NOISE_MASTER_SEED,
+        "batch_size": batch_size,
+        "eta_values": list(ETA_VALUES),
+        "inputs_sha256": INPUT_SHA256,
+        "source_sha256": source_hashes(),
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "numpy_version": np.__version__,
+        "failure_examples": failures,
+    }
+
+    (folder / metadata_file).write_text(
+        json.dumps(metadata, indent=2), encoding="utf-8"
     )
-    (output_directory / "simulation_metadata.json").write_text(json.dumps(metadata, indent=2))
-    print(f"Completed {len(rows)} configurations, {metadata['executions']:,} executions.")
-    print(f"Results: {output_directory}")
+
+    # Display the final experiment totals for verification.
+    print("Cases written:", len(rows))
+    print("Arrays saved:", len(saved))
+    print("Sorts completed:", executions)
 
 
 def main(argv=None):
-    """Read command-line options and launch the sorting experiment."""
+    """Read the command-line options and launch the experiment"""
+
+    # Define the command-line interface for the sorting simulation.
     parser = argparse.ArgumentParser(description="Run the sorting noise evaluation.")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/reproduced")
-    parser.add_argument("--batch-size", type=int, default=64)
+
+    # Add a separate directory for experimental results.
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=REFERENCE / "reproduced",
+        help="Folder for the CSV, NPZ, and metadata files.",
+    )
+
+    # Allow the batch size to be adjusted according to available memory
+    # without changing the experimental configurations or noise streams.
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=64,
+        help="Number of input lists to process per batch.",
+    )
+
+    # Parse the supplied arguments and execute the experiment.
     args = parser.parse_args(argv)
     run(args.output_dir, args.batch_size)
 

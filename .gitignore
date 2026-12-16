@@ -1,12 +1,13 @@
 .venv*/
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
 Thumbs.db
-*.py[cod]
 .pytest_cache/
-
-# New runs and local checks are separate from committed research evidence.
-results/reproduced/
-results/*_reproduced/
+.ruff_cache/
 tmp/
+
+# Local runs use a separate directory beside the retained evidence.
+results/**/reproduced/
+results/*_reproduced/
+data/inputs_rebuilt.npz

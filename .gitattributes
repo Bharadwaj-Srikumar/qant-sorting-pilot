@@ -2,3 +2,8 @@
 *.pdf binary
 *.npz binary
 *.zip binary
+*.gz binary
+
+# Preserve the bytes used for source and input checksums across checkouts.
+*.py text eol=lf
+*.csv -text
