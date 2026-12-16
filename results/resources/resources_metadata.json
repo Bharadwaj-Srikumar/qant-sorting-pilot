@@ -1,0 +1,26 @@
+{
+  "hardware_executed": false,
+  "count_scope": "One input list; no batching across different lists.",
+  "list_sizes": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "resource_pair_cap": "n*n for each list length",
+  "resource_rows": 16,
+  "sensitivity_rows": 36,
+  "payload_model": "BF16: two 2-byte features per pair, one 2-byte result per pair; two 2-byte weights reloaded per submission. Logical payload only.",
+  "peak_link_bytes_per_second": 15753846153.846155,
+  "link_assumption": "PCIe 4.0 x8 coding-rate ceiling per direction; not a measured effective bandwidth or verified device link.",
+  "cap_domain": "Predeclared caps {1, min(8,N*N), N/2, min(128,N*N), min(1024,N*N), N*N}; application submissions, not device tiles.",
+  "bandwidth_domain": "0 < B_eff <= B_peak. No measured link utilization assumed.",
+  "model": "t_A = q_A*ell + C_A*t_arithmetic + U_A/B_up + V_A/B_down + h_A",
+  "threshold": "a=ell+4/B_up; tau=t_arithmetic+4/B_up+2/B_down. Rank wins if (q_B-q_R)*a > (C_R-C_B)*tau + h_R-h_B.",
+  "threshold_scope": "The CSV ratio assumes equal effective pair time and equal/omitted host time. Transfer and execution terms are added without overlap.",
+  "limitations": "Logical payload only; no measured latency, throughput or energy verdict. Payload floors exclude protocol, software, arithmetic and host costs."
+}

@@ -23,7 +23,7 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m qant_sorting.run
-python -m qant_sorting.quality --results-dir results/reproduced
+python -m qant_sorting.quality --results-dir results/simulation/reproduced
 python -m qant_sorting.resources
 ```
 
@@ -40,19 +40,22 @@ invalid outputs; a separately named recall measure assigns those failures zero
 utility. See the [method and noise model](Documentation.md#2-method-and-noise-model)
 for definitions and denominators.
 
-The simulation, quality, SDK and resource commands write new files to
-`results/reproduced/` by default, using the prefixes `simulation_`, `quality_`,
-`sdk_` and `resources_`. Each command accepts `--output-dir` and stops if any
-file in its output group already exists; other
-groups can share the directory. Choose another output directory to repeat a
-group. The main command's `--batch-size` changes memory use without changing a
-trial's noise stream. To score the committed results in `results/` directly,
-run `python -m qant_sorting.quality`.
+The input and noise generators use seed **20261231**. Run
+`python generate_inputs.py` to regenerate the corpus in `data/inputs_rebuilt.npz`
+and check its SHA-256 against the retained archive. The generator preserves both
+files if a previous check already exists.
+
+Each command writes to a `reproduced/` subdirectory of its own result folder
+and refuses to overwrite an existing output. Use `--output-dir` to choose
+another destination. The main command's `--batch-size` changes memory use while
+preserving each trial's noise stream. By default, `python -m qant_sorting.quality`
+scores the retained simulation. The explicit `--results-dir` above scores
+the newly simulated orders.
 
 ## Code structure and thematic separation
 
-The experiment implementation is in `qant_sorting/` and serves two evaluation
-themes. Each module contains its execution logic and the validation needed for
+The experiment implementation is in `qant_sorting/` and covers the photonic evaluation and two digital
+benchmarks. Each module contains its execution logic and the validation needed for
 its inputs and results.
 
 ### A. Photonic sorting evaluation
@@ -62,7 +65,7 @@ metrics → Q.ANT software mapping/resource accounting**.
 
 | Order | File | Purpose |
 |---|---|---|
-| 1 | [comparison.py](qant_sorting/comparison.py) | Validate keys; normalize differences; add noise; round and clip |
+| 1 | [precision.py](qant_sorting/precision.py) and [comparison.py](qant_sorting/comparison.py) | Validate keys; normalize differences; add noise; round and clip |
 | 2 | [sorters.py](qant_sorting/sorters.py) | Bitonic layers, full rank matrix and record placement |
 | 3 | [evaluation.py](qant_sorting/evaluation.py) | Validity, correctness, stability, confidence intervals and ranking metrics |
 | 4 | [run.py](qant_sorting/run.py) | Main experiment settings, execution and saved outputs |
@@ -99,15 +102,26 @@ Run it with:
 python -m qant_sorting.cpu_baseline
 ```
 
-A new run writes four files to `results/cpu_baseline_reproduced/`:
-`summary.csv`, `samples.csv`, `validation.json` and `metadata.json`.
-The retained 7 November reference run remains in
-[`results/cpu_baseline_20261107/`](results/cpu_baseline_20261107/).
+A new run writes `summary.csv`, `samples.csv`, `validation.json` and `metadata.json`
+to `results/cpu/reproduced/`. The [retained CPU run](results/cpu/) reports
+192 configurations and 1,728 timing samples on the seed-20261231 corpus.
+CPU timings depend on the machine and its load.
 
-For 8-bit distinct keys at (N=256), that retained run measured 11.74 µs per
-single `int64` list and 5.44 µs per single `uint8` list. These are
-platform-specific CPU measurements, not a universal CPU bound or evidence of
-photonic speedup. The GPU baseline remains open.
+### C. Digital GPU reference baseline
+
+[gpu_baseline.py](qant_sorting/gpu_baseline.py) benchmarks Bitonic and rank
+sorting in PyTorch on the first 32 distinct 8-bit lists of length 256.
+It repeats the same inputs to measure batches of 32, 256 and 2,048 lists.
+The CPU self-test needs PyTorch. Physical measurements also require a CUDA
+build, a compatible NVIDIA driver, NVML and the target RTX 4070.
+
+```bash
+python -m qant_sorting.gpu_baseline --self-test
+python -m qant_sorting.gpu_baseline
+```
+
+The [GPU protocol](results/gpu/README.md) explains the setup, timing, power
+integration and four exports. No physical GPU readings are included.
 
 ## Q.ANT mapping
 
@@ -122,7 +136,7 @@ python -m qant_sorting.sdk
 ```
 
 This checks every 4-/8-bit key pair and both sorters on the saved inputs, writing
-`sdk_` files to `results/reproduced/`. The differences are calculated by `linear_fprop`;
+`sdk_` files to `results/sdk/reproduced/`. The differences are calculated by `linear_fprop`;
 decisions, bias, sums and record routing remain on the host. The SDK run has no
 added Gaussian noise or extra fixed-point quantizer. See
 [hardware mapping and resource costs](Documentation.md#3-hardware-mapping-and-resource-costs)
@@ -131,41 +145,22 @@ physical parameters.
 
 ## Evidence included for review
 
-The retained simulation, quality, SDK and resource files are directly in
-`results/`; their prefixes identify the evaluation that produced them. The CPU
-baseline has its own dated subdirectory.
-
-| Location or filename prefix | Contents |
+| Folder | Retained evidence |
 |---|---|
-| `data/` | Fixed input arrays |
-| `results/simulation_*` | Main accuracy, complete output orders, failures and run metadata |
-| `results/quality_*` | Kendall metrics, inversion distances, Recall@k and their denominators |
-| `results/sdk_*` | Official CPU SDK integration results |
-| `results/resources_*` | Logical operation, submission and transfer counts |
-| `qant_sorting/cpu_baseline.py` | Digital CPU reference baseline code; same package, separate evaluation theme |
-| `results/cpu_baseline_20261107/` | Fresh 7 Nov 2026 CPU baseline summary, validation and provenance |
-| `vendor/` | Pinned SDK distribution and required license notices |
+| [quality](results/quality/) | 288 summaries, 984 Recall@k rows and 48,951 key-distance rows |
+| [resources](results/resources/) | 16 resource counts and 36 capacity scenarios |
+| [sdk](results/sdk/) | 65,792 pair checks and 48,000 stable full sorts on the Q.ANT CPU backend |
+| [simulation](results/simulation/) | Accuracy, record IDs, flags and metadata for 288,000 sorting trials |
+| [cpu](results/cpu/) | CPU validation, raw timing samples, summaries and environment |
+| [gpu](results/gpu/) | Measurement instructions and output definitions for the RTX 4070 |
 
-The four photonic evaluation commands each write one `*_metadata.json` file
-for run details, checks and failure examples where applicable. The CPU baseline
-writes `metadata.json` in its separate output directory.
+The [results section](Documentation.md#4-results) summarizes this run. The
+[active input archive](data/inputs.npz) is shared by the benchmarks.
+The [previous corpus](data/inputs_20260930.npz) and the `seed_20260930/`
+subdirectories preserve the earlier evidence. Historical metadata refers to
+the files, source hashes and environment used at the time. To rerun that
+version, use the [previous revision](https://github.com/Bharadwaj-Srikumar/qant-sorting-pilot/tree/037f5824e2618456ebb33c5ccdcd2bae0279770b).
 
-The [results section](Documentation.md#4-results) summarizes the retained findings, including the [fresh CPU baseline](Documentation.md#43-fresh-cpu-baseline-7-november-2026).
-Recorded metadata values and hashes are preserved; historical filenames and
-source paths describe the original runs. The cleanup does not relabel them as
-new measurements. Earlier exploratory code and drafts remain in Git history.
-
-The [2026-11-04 reproduction check](Documentation.md#44-evidence-and-reproduction)
-confirmed that all seven numerical result tables and both output archives
-matched the retained files exactly after the optimizations.
-
-The main experiment validates the fixed input archive, checks the expected
-comparison counts and requires every noiseless output to be valid, correct and
-stable. It records these three flags for every sorting execution. The quality
-analysis independently rescores the saved orders and checks the recorded trial,
-validity, correctness and stability totals.
-
-The numerical simulation and quality evaluation use NumPy. The shared requirements
-also include the SDK support packages; the official toolkit wheel is installed
-separately as shown above.
-No report-generation code is included.
+The main evaluation checks comparison counts and all noiseless outputs.
+The quality analysis independently verifies the saved orders and counts.
+The [vendor folder](vendor/) contains the SDK archive and license notices.
