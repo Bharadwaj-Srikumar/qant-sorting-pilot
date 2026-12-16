@@ -156,10 +156,10 @@ physical parameters.
 
 The [results section](Documentation.md#4-results) summarizes this run. The
 [active input archive](data/inputs.npz) is shared by the benchmarks.
-The [previous corpus](data/inputs_20260930.npz) and the `seed_20260930/`
-subdirectories preserve the earlier evidence. Historical metadata refers to
-the files, source hashes and environment used at the time. To rerun that
-version, use the [previous revision](https://github.com/Bharadwaj-Srikumar/qant-sorting-pilot/tree/037f5824e2618456ebb33c5ccdcd2bae0279770b).
+The current evaluation uses seed `20261231`. The [previous input corpus](data/inputs_20260930.npz)
+is retained for reference. Its [archived results](https://github.com/Bharadwaj-Srikumar/qant-sorting-pilot/tree/9bd633b4cd38a9f07f482c4e118f6513e133da78/results)
+and [original implementation](https://github.com/Bharadwaj-Srikumar/qant-sorting-pilot/tree/037f5824e2618456ebb33c5ccdcd2bae0279770b)
+remain available in Git history.
 
 The main evaluation checks comparison counts and all noiseless outputs.
 The quality analysis independently verifies the saved orders and counts.

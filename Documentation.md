@@ -589,8 +589,7 @@ contains nine samples per configuration. Here are the timings for distinct
 | uint8 | 1,000 | 1.334 ms | 1.33 µs | 2.7% |
 
 Timings are specific to this environment. The relative IQR indicates how
-much the measurements varied across repeats. The [November CPU run](results/cpu/seed_20260930/)
-uses the previous corpus and retains its own measurement metadata.
+much the measurements varied across repeats.
 
 ### 4.4 Evidence and reproduction
 
@@ -611,10 +610,10 @@ individual flags and counts. It scores saved orders without running any sorters.
 
 Each command writes to its own `reproduced/` directory. The [README](README.md)
 gives the commands for scoring a fresh simulation and setting up the SDK.
-The historical `seed_20260930/` directories contain the earlier evidence and
-its original provenance. The corresponding [input archive](data/inputs_20260930.npz)
-is preserved separately. The previous revision's reproduction check on
-2026-11-04 applies to that earlier experiment.
+For the earlier experiment, consult the
+[archived results and metadata](https://github.com/Bharadwaj-Srikumar/qant-sorting-pilot/tree/9bd633b4cd38a9f07f482c4e118f6513e133da78/results)
+in Git history. The current simulation, quality reports, SDK check and CPU
+benchmark use the seed-20261231 corpus.
 
 At N=256, rank uses 65,536 pair differences against Bitonic's 4,608. A sufficiently
 large submission can contain the rank matrix. Bitonic has 36 dependent layers.
