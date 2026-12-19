@@ -1,0 +1,1367 @@
+Konfiguration 1/24
+
+Listenlänge n = 2, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 142.393 J / 10.004020 s = 14.23358 W
+
+Bitonic Lauf  1/10 (R=72843): 957.153 J brutto in 10.011613 s
+Rank    Lauf  1/10 (R=170466): 943.457 J brutto in 10.001721 s
+Bitonic Lauf  2/10 (R=72843): 949.393 J brutto in 10.026972 s
+Rank    Lauf  2/10 (R=170466): 945.728 J brutto in 9.969366 s
+Bitonic Lauf  3/10 (R=72843): 941.586 J brutto in 9.946129 s
+Rank    Lauf  3/10 (R=170466): 947.686 J brutto in 9.979097 s
+Bitonic Lauf  4/10 (R=72843): 953.557 J brutto in 10.035213 s
+Rank    Lauf  4/10 (R=170466): 941.504 J brutto in 9.965000 s
+Bitonic Lauf  5/10 (R=72843): 965.197 J brutto in 10.037659 s
+Rank    Lauf  5/10 (R=170466): 949.288 J brutto in 10.082384 s
+Bitonic Lauf  6/10 (R=72843): 956.014 J brutto in 10.021549 s
+Rank    Lauf  6/10 (R=170466): 950.788 J brutto in 9.994303 s
+Bitonic Lauf  7/10 (R=72843): 956.931 J brutto in 9.976890 s
+Rank    Lauf  7/10 (R=170466): 942.176 J brutto in 9.923432 s
+Bitonic Lauf  8/10 (R=72843): 946.563 J brutto in 9.947834 s
+Rank    Lauf  8/10 (R=170466): 942.174 J brutto in 9.893056 s
+Bitonic Lauf  9/10 (R=72843): 957.055 J brutto in 10.002525 s
+Rank    Lauf  9/10 (R=170466): 962.210 J brutto in 10.046573 s
+Bitonic Lauf 10/10 (R=72843): 957.840 J brutto in 10.019488 s
+Rank    Lauf 10/10 (R=170466): 943.248 J brutto in 9.883078 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 145.559 J / 10.003924 s = 14.55019 W
+
+Mittlere Leerlaufleistung: (14.23358 W + 14.55019 W) / 2 = 14.39188 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 957.153 J - 14.39188 W × 10.011613 s = 813.067 J
+Rank    Lauf  1: 943.457 J - 14.39188 W × 10.001721 s = 799.513 J
+Bitonic Lauf  2: 949.393 J - 14.39188 W × 10.026972 s = 805.086 J
+Rank    Lauf  2: 945.728 J - 14.39188 W × 9.969366 s = 802.250 J
+Bitonic Lauf  3: 941.586 J - 14.39188 W × 9.946129 s = 798.442 J
+Rank    Lauf  3: 947.686 J - 14.39188 W × 9.979097 s = 804.068 J
+Bitonic Lauf  4: 953.557 J - 14.39188 W × 10.035213 s = 809.131 J
+Rank    Lauf  4: 941.504 J - 14.39188 W × 9.965000 s = 798.089 J
+Bitonic Lauf  5: 965.197 J - 14.39188 W × 10.037659 s = 820.736 J
+Rank    Lauf  5: 949.288 J - 14.39188 W × 10.082384 s = 804.183 J
+Bitonic Lauf  6: 956.014 J - 14.39188 W × 10.021549 s = 811.785 J
+Rank    Lauf  6: 950.788 J - 14.39188 W × 9.994303 s = 806.951 J
+Bitonic Lauf  7: 956.931 J - 14.39188 W × 9.976890 s = 813.345 J
+Rank    Lauf  7: 942.176 J - 14.39188 W × 9.923432 s = 799.359 J
+Bitonic Lauf  8: 946.563 J - 14.39188 W × 9.947834 s = 803.395 J
+Rank    Lauf  8: 942.174 J - 14.39188 W × 9.893056 s = 799.794 J
+Bitonic Lauf  9: 957.055 J - 14.39188 W × 10.002525 s = 813.100 J
+Rank    Lauf  9: 962.210 J - 14.39188 W × 10.046573 s = 817.621 J
+Bitonic Lauf 10: 957.840 J - 14.39188 W × 10.019488 s = 813.641 J
+Rank    Lauf 10: 943.248 J - 14.39188 W × 9.883078 s = 801.012 J
+------------------------------------------------
+
+Konfiguration 2/24
+
+Listenlänge n = 2, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.808 J / 10.003821 s = 14.67519 W
+
+Bitonic Lauf  1/10 (R=72036): 953.931 J brutto in 10.012212 s
+Rank    Lauf  1/10 (R=169858): 938.867 J brutto in 9.963633 s
+Bitonic Lauf  2/10 (R=72036): 963.507 J brutto in 10.016388 s
+Rank    Lauf  2/10 (R=169858): 942.101 J brutto in 9.975191 s
+Bitonic Lauf  3/10 (R=72036): 956.078 J brutto in 9.940806 s
+Rank    Lauf  3/10 (R=169858): 951.481 J brutto in 9.966683 s
+Bitonic Lauf  4/10 (R=72036): 965.784 J brutto in 10.098985 s
+Rank    Lauf  4/10 (R=169858): 951.811 J brutto in 10.017014 s
+Bitonic Lauf  5/10 (R=72036): 956.595 J brutto in 10.007936 s
+Rank    Lauf  5/10 (R=169858): 961.986 J brutto in 10.059093 s
+Bitonic Lauf  6/10 (R=72036): 956.069 J brutto in 9.987873 s
+Rank    Lauf  6/10 (R=169858): 952.843 J brutto in 10.033897 s
+Bitonic Lauf  7/10 (R=72036): 958.180 J brutto in 10.007481 s
+Rank    Lauf  7/10 (R=169858): 953.192 J brutto in 9.981947 s
+Bitonic Lauf  8/10 (R=72036): 958.058 J brutto in 10.015980 s
+Rank    Lauf  8/10 (R=169858): 953.721 J brutto in 9.982004 s
+Bitonic Lauf  9/10 (R=72036): 966.193 J brutto in 10.040435 s
+Rank    Lauf  9/10 (R=169858): 954.171 J brutto in 10.011385 s
+Bitonic Lauf 10/10 (R=72036): 947.136 J brutto in 9.888022 s
+Rank    Lauf 10/10 (R=169858): 944.480 J brutto in 9.949738 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 143.951 J / 10.004318 s = 14.38889 W
+
+Mittlere Leerlaufleistung: (14.67519 W + 14.38889 W) / 2 = 14.53204 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 953.931 J - 14.53204 W × 10.012212 s = 808.433 J
+Rank    Lauf  1: 938.867 J - 14.53204 W × 9.963633 s = 794.075 J
+Bitonic Lauf  2: 963.507 J - 14.53204 W × 10.016388 s = 817.948 J
+Rank    Lauf  2: 942.101 J - 14.53204 W × 9.975191 s = 797.141 J
+Bitonic Lauf  3: 956.078 J - 14.53204 W × 9.940806 s = 811.618 J
+Rank    Lauf  3: 951.481 J - 14.53204 W × 9.966683 s = 806.645 J
+Bitonic Lauf  4: 965.784 J - 14.53204 W × 10.098985 s = 819.025 J
+Rank    Lauf  4: 951.811 J - 14.53204 W × 10.017014 s = 806.243 J
+Bitonic Lauf  5: 956.595 J - 14.53204 W × 10.007936 s = 811.159 J
+Rank    Lauf  5: 961.986 J - 14.53204 W × 10.059093 s = 815.807 J
+Bitonic Lauf  6: 956.069 J - 14.53204 W × 9.987873 s = 810.925 J
+Rank    Lauf  6: 952.843 J - 14.53204 W × 10.033897 s = 807.030 J
+Bitonic Lauf  7: 958.180 J - 14.53204 W × 10.007481 s = 812.751 J
+Rank    Lauf  7: 953.192 J - 14.53204 W × 9.981947 s = 808.134 J
+Bitonic Lauf  8: 958.058 J - 14.53204 W × 10.015980 s = 812.505 J
+Rank    Lauf  8: 953.721 J - 14.53204 W × 9.982004 s = 808.662 J
+Bitonic Lauf  9: 966.193 J - 14.53204 W × 10.040435 s = 820.285 J
+Rank    Lauf  9: 954.171 J - 14.53204 W × 10.011385 s = 808.685 J
+Bitonic Lauf 10: 947.136 J - 14.53204 W × 9.888022 s = 803.443 J
+Rank    Lauf 10: 944.480 J - 14.53204 W × 9.949738 s = 799.890 J
+------------------------------------------------
+
+Konfiguration 3/24
+
+Listenlänge n = 2, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.331 J / 10.003925 s = 14.52740 W
+
+Bitonic Lauf  1/10 (R=72246): 969.842 J brutto in 10.103763 s
+Rank    Lauf  1/10 (R=170839): 994.927 J brutto in 9.985469 s
+Bitonic Lauf  2/10 (R=72246): 963.762 J brutto in 10.003640 s
+Rank    Lauf  2/10 (R=170839): 995.634 J brutto in 9.988012 s
+Bitonic Lauf  3/10 (R=72246): 971.656 J brutto in 10.051866 s
+Rank    Lauf  3/10 (R=170839): 995.003 J brutto in 10.119657 s
+Bitonic Lauf  4/10 (R=72246): 961.118 J brutto in 9.973617 s
+Rank    Lauf  4/10 (R=170839): 992.320 J brutto in 9.981370 s
+Bitonic Lauf  5/10 (R=72246): 964.425 J brutto in 10.034909 s
+Rank    Lauf  5/10 (R=170839): 1003.752 J brutto in 10.053698 s
+Bitonic Lauf  6/10 (R=72246): 965.595 J brutto in 10.007250 s
+Rank    Lauf  6/10 (R=170839): 993.206 J brutto in 10.016729 s
+Bitonic Lauf  7/10 (R=72246): 962.972 J brutto in 10.045994 s
+Rank    Lauf  7/10 (R=170839): 995.675 J brutto in 9.964094 s
+Bitonic Lauf  8/10 (R=72246): 966.628 J brutto in 10.007388 s
+Rank    Lauf  8/10 (R=170839): 1001.729 J brutto in 10.053063 s
+Bitonic Lauf  9/10 (R=72246): 973.172 J brutto in 10.115735 s
+Rank    Lauf  9/10 (R=170839): 998.211 J brutto in 10.005686 s
+Bitonic Lauf 10/10 (R=72246): 973.725 J brutto in 10.030543 s
+Rank    Lauf 10/10 (R=170839): 989.276 J brutto in 9.966669 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 145.695 J / 10.003838 s = 14.56391 W
+
+Mittlere Leerlaufleistung: (14.52740 W + 14.56391 W) / 2 = 14.54565 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 969.842 J - 14.54565 W × 10.103763 s = 822.876 J
+Rank    Lauf  1: 994.927 J - 14.54565 W × 9.985469 s = 849.682 J
+Bitonic Lauf  2: 963.762 J - 14.54565 W × 10.003640 s = 818.253 J
+Rank    Lauf  2: 995.634 J - 14.54565 W × 9.988012 s = 850.352 J
+Bitonic Lauf  3: 971.656 J - 14.54565 W × 10.051866 s = 825.445 J
+Rank    Lauf  3: 995.003 J - 14.54565 W × 10.119657 s = 847.806 J
+Bitonic Lauf  4: 961.118 J - 14.54565 W × 9.973617 s = 816.045 J
+Rank    Lauf  4: 992.320 J - 14.54565 W × 9.981370 s = 847.134 J
+Bitonic Lauf  5: 964.425 J - 14.54565 W × 10.034909 s = 818.461 J
+Rank    Lauf  5: 1003.752 J - 14.54565 W × 10.053698 s = 857.514 J
+Bitonic Lauf  6: 965.595 J - 14.54565 W × 10.007250 s = 820.033 J
+Rank    Lauf  6: 993.206 J - 14.54565 W × 10.016729 s = 847.506 J
+Bitonic Lauf  7: 962.972 J - 14.54565 W × 10.045994 s = 816.846 J
+Rank    Lauf  7: 995.675 J - 14.54565 W × 9.964094 s = 850.741 J
+Bitonic Lauf  8: 966.628 J - 14.54565 W × 10.007388 s = 821.064 J
+Rank    Lauf  8: 1001.729 J - 14.54565 W × 10.053063 s = 855.501 J
+Bitonic Lauf  9: 973.172 J - 14.54565 W × 10.115735 s = 826.032 J
+Rank    Lauf  9: 998.211 J - 14.54565 W × 10.005686 s = 852.672 J
+Bitonic Lauf 10: 973.725 J - 14.54565 W × 10.030543 s = 827.824 J
+Rank    Lauf 10: 989.276 J - 14.54565 W × 9.966669 s = 844.304 J
+------------------------------------------------
+
+Konfiguration 4/24
+
+Listenlänge n = 4, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 142.035 J / 10.003759 s = 14.19816 W
+
+Bitonic Lauf  1/10 (R=26829): 964.263 J brutto in 10.060457 s
+Rank    Lauf  1/10 (R=170310): 949.301 J brutto in 10.039467 s
+Bitonic Lauf  2/10 (R=26829): 965.040 J brutto in 10.016750 s
+Rank    Lauf  2/10 (R=170310): 949.676 J brutto in 10.072233 s
+Bitonic Lauf  3/10 (R=26829): 964.878 J brutto in 10.011431 s
+Rank    Lauf  3/10 (R=170310): 951.112 J brutto in 10.020027 s
+Bitonic Lauf  4/10 (R=26829): 957.007 J brutto in 9.982087 s
+Rank    Lauf  4/10 (R=170310): 952.707 J brutto in 10.010068 s
+Bitonic Lauf  5/10 (R=26829): 966.973 J brutto in 10.057895 s
+Rank    Lauf  5/10 (R=170310): 953.381 J brutto in 10.021427 s
+Bitonic Lauf  6/10 (R=26829): 968.098 J brutto in 10.065491 s
+Rank    Lauf  6/10 (R=170310): 962.065 J brutto in 10.136267 s
+Bitonic Lauf  7/10 (R=26829): 958.362 J brutto in 10.044329 s
+Rank    Lauf  7/10 (R=170310): 951.454 J brutto in 9.987542 s
+Bitonic Lauf  8/10 (R=26829): 957.882 J brutto in 9.936675 s
+Rank    Lauf  8/10 (R=170310): 943.330 J brutto in 9.950589 s
+Bitonic Lauf  9/10 (R=26829): 958.658 J brutto in 9.907510 s
+Rank    Lauf  9/10 (R=170310): 952.912 J brutto in 10.004278 s
+Bitonic Lauf 10/10 (R=26829): 949.075 J brutto in 9.957567 s
+Rank    Lauf 10/10 (R=170310): 952.072 J brutto in 9.997000 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 144.834 J / 10.004159 s = 14.47738 W
+
+Mittlere Leerlaufleistung: (14.19816 W + 14.47738 W) / 2 = 14.33777 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 964.263 J - 14.33777 W × 10.060457 s = 820.018 J
+Rank    Lauf  1: 949.301 J - 14.33777 W × 10.039467 s = 805.357 J
+Bitonic Lauf  2: 965.040 J - 14.33777 W × 10.016750 s = 821.422 J
+Rank    Lauf  2: 949.676 J - 14.33777 W × 10.072233 s = 805.263 J
+Bitonic Lauf  3: 964.878 J - 14.33777 W × 10.011431 s = 821.336 J
+Rank    Lauf  3: 951.112 J - 14.33777 W × 10.020027 s = 807.447 J
+Bitonic Lauf  4: 957.007 J - 14.33777 W × 9.982087 s = 813.886 J
+Rank    Lauf  4: 952.707 J - 14.33777 W × 10.010068 s = 809.185 J
+Bitonic Lauf  5: 966.973 J - 14.33777 W × 10.057895 s = 822.765 J
+Rank    Lauf  5: 953.381 J - 14.33777 W × 10.021427 s = 809.696 J
+Bitonic Lauf  6: 968.098 J - 14.33777 W × 10.065491 s = 823.781 J
+Rank    Lauf  6: 962.065 J - 14.33777 W × 10.136267 s = 816.734 J
+Bitonic Lauf  7: 958.362 J - 14.33777 W × 10.044329 s = 814.349 J
+Rank    Lauf  7: 951.454 J - 14.33777 W × 9.987542 s = 808.255 J
+Bitonic Lauf  8: 957.882 J - 14.33777 W × 9.936675 s = 815.412 J
+Rank    Lauf  8: 943.330 J - 14.33777 W × 9.950589 s = 800.661 J
+Bitonic Lauf  9: 958.658 J - 14.33777 W × 9.907510 s = 816.606 J
+Rank    Lauf  9: 952.912 J - 14.33777 W × 10.004278 s = 809.473 J
+Bitonic Lauf 10: 949.075 J - 14.33777 W × 9.957567 s = 806.306 J
+Rank    Lauf 10: 952.072 J - 14.33777 W × 9.997000 s = 808.737 J
+------------------------------------------------
+
+Konfiguration 5/24
+
+Listenlänge n = 4, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.401 J / 10.003787 s = 14.53460 W
+
+Bitonic Lauf  1/10 (R=26614): 1024.433 J brutto in 9.984615 s
+Rank    Lauf  1/10 (R=168418): 1006.526 J brutto in 9.978395 s
+Bitonic Lauf  2/10 (R=26614): 1033.896 J brutto in 10.105006 s
+Rank    Lauf  2/10 (R=168418): 1010.585 J brutto in 9.979979 s
+Bitonic Lauf  3/10 (R=26614): 1029.093 J brutto in 9.986469 s
+Rank    Lauf  3/10 (R=168418): 1031.603 J brutto in 9.962072 s
+Bitonic Lauf  4/10 (R=26614): 1028.839 J brutto in 9.989042 s
+Rank    Lauf  4/10 (R=168418): 1016.222 J brutto in 10.024505 s
+Bitonic Lauf  5/10 (R=26614): 1033.614 J brutto in 10.076293 s
+Rank    Lauf  5/10 (R=168418): 1020.082 J brutto in 10.035905 s
+Bitonic Lauf  6/10 (R=26614): 1035.478 J brutto in 10.063860 s
+Rank    Lauf  6/10 (R=168418): 1044.664 J brutto in 10.027391 s
+Bitonic Lauf  7/10 (R=26614): 1036.171 J brutto in 10.057289 s
+Rank    Lauf  7/10 (R=168418): 1022.424 J brutto in 10.027518 s
+Bitonic Lauf  8/10 (R=26614): 1029.323 J brutto in 10.055553 s
+Rank    Lauf  8/10 (R=168418): 1029.924 J brutto in 10.080966 s
+Bitonic Lauf  9/10 (R=26614): 1039.809 J brutto in 10.062241 s
+Rank    Lauf  9/10 (R=168418): 1024.872 J brutto in 10.055280 s
+Bitonic Lauf 10/10 (R=26614): 1042.227 J brutto in 10.057702 s
+Rank    Lauf 10/10 (R=168418): 1023.505 J brutto in 10.027014 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 145.647 J / 10.003859 s = 14.55908 W
+
+Mittlere Leerlaufleistung: (14.53460 W + 14.55908 W) / 2 = 14.54684 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1024.433 J - 14.54684 W × 9.984615 s = 879.188 J
+Rank    Lauf  1: 1006.526 J - 14.54684 W × 9.978395 s = 861.372 J
+Bitonic Lauf  2: 1033.896 J - 14.54684 W × 10.105006 s = 886.900 J
+Rank    Lauf  2: 1010.585 J - 14.54684 W × 9.979979 s = 865.408 J
+Bitonic Lauf  3: 1029.093 J - 14.54684 W × 9.986469 s = 883.821 J
+Rank    Lauf  3: 1031.603 J - 14.54684 W × 9.962072 s = 886.686 J
+Bitonic Lauf  4: 1028.839 J - 14.54684 W × 9.989042 s = 883.530 J
+Rank    Lauf  4: 1016.222 J - 14.54684 W × 10.024505 s = 870.397 J
+Bitonic Lauf  5: 1033.614 J - 14.54684 W × 10.076293 s = 887.036 J
+Rank    Lauf  5: 1020.082 J - 14.54684 W × 10.035905 s = 874.091 J
+Bitonic Lauf  6: 1035.478 J - 14.54684 W × 10.063860 s = 889.081 J
+Rank    Lauf  6: 1044.664 J - 14.54684 W × 10.027391 s = 898.797 J
+Bitonic Lauf  7: 1036.171 J - 14.54684 W × 10.057289 s = 889.869 J
+Rank    Lauf  7: 1022.424 J - 14.54684 W × 10.027518 s = 876.555 J
+Bitonic Lauf  8: 1029.323 J - 14.54684 W × 10.055553 s = 883.046 J
+Rank    Lauf  8: 1029.924 J - 14.54684 W × 10.080966 s = 883.278 J
+Bitonic Lauf  9: 1039.809 J - 14.54684 W × 10.062241 s = 893.435 J
+Rank    Lauf  9: 1024.872 J - 14.54684 W × 10.055280 s = 878.599 J
+Bitonic Lauf 10: 1042.227 J - 14.54684 W × 10.057702 s = 895.919 J
+Rank    Lauf 10: 1023.505 J - 14.54684 W × 10.027014 s = 877.644 J
+------------------------------------------------
+
+Konfiguration 6/24
+
+Listenlänge n = 4, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.004 J / 10.003795 s = 14.59486 W
+
+Bitonic Lauf  1/10 (R=26494): 1023.224 J brutto in 10.113239 s
+Rank    Lauf  1/10 (R=168400): 1053.971 J brutto in 10.084790 s
+Bitonic Lauf  2/10 (R=26494): 1029.554 J brutto in 10.036961 s
+Rank    Lauf  2/10 (R=168400): 1050.246 J brutto in 10.078096 s
+Bitonic Lauf  3/10 (R=26494): 1031.179 J brutto in 9.998613 s
+Rank    Lauf  3/10 (R=168400): 1054.671 J brutto in 10.012809 s
+Bitonic Lauf  4/10 (R=26494): 1025.003 J brutto in 10.046106 s
+Rank    Lauf  4/10 (R=168400): 1067.875 J brutto in 10.096012 s
+Bitonic Lauf  5/10 (R=26494): 1035.380 J brutto in 10.069256 s
+Rank    Lauf  5/10 (R=168400): 1073.223 J brutto in 9.981965 s
+Bitonic Lauf  6/10 (R=26494): 1032.239 J brutto in 10.100474 s
+Rank    Lauf  6/10 (R=168400): 1059.379 J brutto in 10.031477 s
+Bitonic Lauf  7/10 (R=26494): 1037.788 J brutto in 10.034566 s
+Rank    Lauf  7/10 (R=168400): 1055.810 J brutto in 9.970708 s
+Bitonic Lauf  8/10 (R=26494): 1019.788 J brutto in 9.975526 s
+Rank    Lauf  8/10 (R=168400): 1069.502 J brutto in 9.939637 s
+Bitonic Lauf  9/10 (R=26494): 1029.460 J brutto in 9.984374 s
+Rank    Lauf  9/10 (R=168400): 1060.273 J brutto in 9.999035 s
+Bitonic Lauf 10/10 (R=26494): 1020.465 J brutto in 9.968412 s
+Rank    Lauf 10/10 (R=168400): 1068.328 J brutto in 9.941403 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 148.218 J / 10.003926 s = 14.81598 W
+
+Mittlere Leerlaufleistung: (14.59486 W + 14.81598 W) / 2 = 14.70542 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1023.224 J - 14.70542 W × 10.113239 s = 874.505 J
+Rank    Lauf  1: 1053.971 J - 14.70542 W × 10.084790 s = 905.670 J
+Bitonic Lauf  2: 1029.554 J - 14.70542 W × 10.036961 s = 881.956 J
+Rank    Lauf  2: 1050.246 J - 14.70542 W × 10.078096 s = 902.043 J
+Bitonic Lauf  3: 1031.179 J - 14.70542 W × 9.998613 s = 884.145 J
+Rank    Lauf  3: 1054.671 J - 14.70542 W × 10.012809 s = 907.428 J
+Bitonic Lauf  4: 1025.003 J - 14.70542 W × 10.046106 s = 877.271 J
+Rank    Lauf  4: 1067.875 J - 14.70542 W × 10.096012 s = 919.409 J
+Bitonic Lauf  5: 1035.380 J - 14.70542 W × 10.069256 s = 887.307 J
+Rank    Lauf  5: 1073.223 J - 14.70542 W × 9.981965 s = 926.434 J
+Bitonic Lauf  6: 1032.239 J - 14.70542 W × 10.100474 s = 883.707 J
+Rank    Lauf  6: 1059.379 J - 14.70542 W × 10.031477 s = 911.862 J
+Bitonic Lauf  7: 1037.788 J - 14.70542 W × 10.034566 s = 890.225 J
+Rank    Lauf  7: 1055.810 J - 14.70542 W × 9.970708 s = 909.187 J
+Bitonic Lauf  8: 1019.788 J - 14.70542 W × 9.975526 s = 873.094 J
+Rank    Lauf  8: 1069.502 J - 14.70542 W × 9.939637 s = 923.335 J
+Bitonic Lauf  9: 1029.460 J - 14.70542 W × 9.984374 s = 882.636 J
+Rank    Lauf  9: 1060.273 J - 14.70542 W × 9.999035 s = 913.233 J
+Bitonic Lauf 10: 1020.465 J - 14.70542 W × 9.968412 s = 873.875 J
+Rank    Lauf 10: 1068.328 J - 14.70542 W × 9.941403 s = 922.135 J
+------------------------------------------------
+
+Konfiguration 7/24
+
+Listenlänge n = 8, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.139 J / 10.003751 s = 14.60842 W
+
+Bitonic Lauf  1/10 (R=13572): 958.013 J brutto in 9.943862 s
+Rank    Lauf  1/10 (R=168937): 941.091 J brutto in 9.926899 s
+Bitonic Lauf  2/10 (R=13572): 959.799 J brutto in 9.966013 s
+Rank    Lauf  2/10 (R=168937): 951.604 J brutto in 10.021387 s
+Bitonic Lauf  3/10 (R=13572): 977.125 J brutto in 10.008083 s
+Rank    Lauf  3/10 (R=168937): 945.275 J brutto in 9.970660 s
+Bitonic Lauf  4/10 (R=13572): 969.291 J brutto in 9.995272 s
+Rank    Lauf  4/10 (R=168937): 961.689 J brutto in 10.048374 s
+Bitonic Lauf  5/10 (R=13572): 967.344 J brutto in 10.009048 s
+Rank    Lauf  5/10 (R=168937): 962.199 J brutto in 10.057175 s
+Bitonic Lauf  6/10 (R=13572): 968.825 J brutto in 10.034563 s
+Rank    Lauf  6/10 (R=168937): 960.880 J brutto in 10.054976 s
+Bitonic Lauf  7/10 (R=13572): 959.585 J brutto in 9.958450 s
+Rank    Lauf  7/10 (R=168937): 951.474 J brutto in 9.988610 s
+Bitonic Lauf  8/10 (R=13572): 977.003 J brutto in 10.026099 s
+Rank    Lauf  8/10 (R=168937): 955.267 J brutto in 10.045792 s
+Bitonic Lauf  9/10 (R=13572): 969.417 J brutto in 10.005637 s
+Rank    Lauf  9/10 (R=168937): 954.572 J brutto in 9.974420 s
+Bitonic Lauf 10/10 (R=13572): 967.758 J brutto in 10.012439 s
+Rank    Lauf 10/10 (R=168937): 954.690 J brutto in 9.987061 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 146.907 J / 10.003751 s = 14.68519 W
+
+Mittlere Leerlaufleistung: (14.60842 W + 14.68519 W) / 2 = 14.64681 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 958.013 J - 14.64681 W × 9.943862 s = 812.367 J
+Rank    Lauf  1: 941.091 J - 14.64681 W × 9.926899 s = 795.694 J
+Bitonic Lauf  2: 959.799 J - 14.64681 W × 9.966013 s = 813.829 J
+Rank    Lauf  2: 951.604 J - 14.64681 W × 10.021387 s = 804.823 J
+Bitonic Lauf  3: 977.125 J - 14.64681 W × 10.008083 s = 830.539 J
+Rank    Lauf  3: 945.275 J - 14.64681 W × 9.970660 s = 799.237 J
+Bitonic Lauf  4: 969.291 J - 14.64681 W × 9.995272 s = 822.892 J
+Rank    Lauf  4: 961.689 J - 14.64681 W × 10.048374 s = 814.512 J
+Bitonic Lauf  5: 967.344 J - 14.64681 W × 10.009048 s = 820.743 J
+Rank    Lauf  5: 962.199 J - 14.64681 W × 10.057175 s = 814.894 J
+Bitonic Lauf  6: 968.825 J - 14.64681 W × 10.034563 s = 821.851 J
+Rank    Lauf  6: 960.880 J - 14.64681 W × 10.054976 s = 813.607 J
+Bitonic Lauf  7: 959.585 J - 14.64681 W × 9.958450 s = 813.726 J
+Rank    Lauf  7: 951.474 J - 14.64681 W × 9.988610 s = 805.173 J
+Bitonic Lauf  8: 977.003 J - 14.64681 W × 10.026099 s = 830.153 J
+Rank    Lauf  8: 955.267 J - 14.64681 W × 10.045792 s = 808.128 J
+Bitonic Lauf  9: 969.417 J - 14.64681 W × 10.005637 s = 822.866 J
+Rank    Lauf  9: 954.572 J - 14.64681 W × 9.974420 s = 808.479 J
+Bitonic Lauf 10: 967.758 J - 14.64681 W × 10.012439 s = 821.108 J
+Rank    Lauf 10: 954.690 J - 14.64681 W × 9.987061 s = 808.411 J
+------------------------------------------------
+
+Konfiguration 8/24
+
+Listenlänge n = 8, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.157 J / 10.004886 s = 14.50861 W
+
+Bitonic Lauf  1/10 (R=13617): 1103.777 J brutto in 9.987397 s
+Rank    Lauf  1/10 (R=169504): 1057.378 J brutto in 10.078718 s
+Bitonic Lauf  2/10 (R=13617): 1103.587 J brutto in 10.029821 s
+Rank    Lauf  2/10 (R=169504): 1060.649 J brutto in 9.995265 s
+Bitonic Lauf  3/10 (R=13617): 1104.600 J brutto in 10.122888 s
+Rank    Lauf  3/10 (R=169504): 1055.840 J brutto in 9.998545 s
+Bitonic Lauf  4/10 (R=13617): 1117.685 J brutto in 10.050915 s
+Rank    Lauf  4/10 (R=169504): 1060.084 J brutto in 10.024895 s
+Bitonic Lauf  5/10 (R=13617): 1107.242 J brutto in 10.089307 s
+Rank    Lauf  5/10 (R=169504): 1059.597 J brutto in 10.013715 s
+Bitonic Lauf  6/10 (R=13617): 1111.548 J brutto in 9.984144 s
+Rank    Lauf  6/10 (R=169504): 1060.330 J brutto in 10.021426 s
+Bitonic Lauf  7/10 (R=13617): 1123.871 J brutto in 10.027251 s
+Rank    Lauf  7/10 (R=169504): 1052.847 J brutto in 10.035673 s
+Bitonic Lauf  8/10 (R=13617): 1110.592 J brutto in 10.046271 s
+Rank    Lauf  8/10 (R=169504): 1054.180 J brutto in 9.943649 s
+Bitonic Lauf  9/10 (R=13617): 1110.878 J brutto in 10.032885 s
+Rank    Lauf  9/10 (R=169504): 1052.055 J brutto in 10.061214 s
+Bitonic Lauf 10/10 (R=13617): 1120.096 J brutto in 10.001607 s
+Rank    Lauf 10/10 (R=169504): 1061.930 J brutto in 10.057478 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 146.183 J / 10.003847 s = 14.61268 W
+
+Mittlere Leerlaufleistung: (14.50861 W + 14.61268 W) / 2 = 14.56064 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1103.777 J - 14.56064 W × 9.987397 s = 958.354 J
+Rank    Lauf  1: 1057.378 J - 14.56064 W × 10.078718 s = 910.625 J
+Bitonic Lauf  2: 1103.587 J - 14.56064 W × 10.029821 s = 957.546 J
+Rank    Lauf  2: 1060.649 J - 14.56064 W × 9.995265 s = 915.112 J
+Bitonic Lauf  3: 1104.600 J - 14.56064 W × 10.122888 s = 957.204 J
+Rank    Lauf  3: 1055.840 J - 14.56064 W × 9.998545 s = 910.255 J
+Bitonic Lauf  4: 1117.685 J - 14.56064 W × 10.050915 s = 971.337 J
+Rank    Lauf  4: 1060.084 J - 14.56064 W × 10.024895 s = 914.115 J
+Bitonic Lauf  5: 1107.242 J - 14.56064 W × 10.089307 s = 960.335 J
+Rank    Lauf  5: 1059.597 J - 14.56064 W × 10.013715 s = 913.791 J
+Bitonic Lauf  6: 1111.548 J - 14.56064 W × 9.984144 s = 966.172 J
+Rank    Lauf  6: 1060.330 J - 14.56064 W × 10.021426 s = 914.412 J
+Bitonic Lauf  7: 1123.871 J - 14.56064 W × 10.027251 s = 977.868 J
+Rank    Lauf  7: 1052.847 J - 14.56064 W × 10.035673 s = 906.721 J
+Bitonic Lauf  8: 1110.592 J - 14.56064 W × 10.046271 s = 964.312 J
+Rank    Lauf  8: 1054.180 J - 14.56064 W × 9.943649 s = 909.394 J
+Bitonic Lauf  9: 1110.878 J - 14.56064 W × 10.032885 s = 964.793 J
+Rank    Lauf  9: 1052.055 J - 14.56064 W × 10.061214 s = 905.557 J
+Bitonic Lauf 10: 1120.096 J - 14.56064 W × 10.001607 s = 974.466 J
+Rank    Lauf 10: 1061.930 J - 14.56064 W × 10.057478 s = 915.487 J
+------------------------------------------------
+
+Konfiguration 9/24
+
+Listenlänge n = 8, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.567 J / 10.004216 s = 14.55057 W
+
+Bitonic Lauf  1/10 (R=13614): 1143.996 J brutto in 10.005248 s
+Rank    Lauf  1/10 (R=167510): 1263.962 J brutto in 9.976840 s
+Bitonic Lauf  2/10 (R=13614): 1149.827 J brutto in 10.003513 s
+Rank    Lauf  2/10 (R=167510): 1259.552 J brutto in 9.881196 s
+Bitonic Lauf  3/10 (R=13614): 1152.164 J brutto in 10.001763 s
+Rank    Lauf  3/10 (R=167510): 1256.052 J brutto in 9.869897 s
+Bitonic Lauf  4/10 (R=13614): 1143.472 J brutto in 10.043116 s
+Rank    Lauf  4/10 (R=167510): 1267.804 J brutto in 9.939989 s
+Bitonic Lauf  5/10 (R=13614): 1158.664 J brutto in 9.989794 s
+Rank    Lauf  5/10 (R=167510): 1260.527 J brutto in 9.920658 s
+Bitonic Lauf  6/10 (R=13614): 1165.957 J brutto in 10.061394 s
+Rank    Lauf  6/10 (R=167510): 1261.322 J brutto in 9.968973 s
+Bitonic Lauf  7/10 (R=13614): 1156.487 J brutto in 10.079919 s
+Rank    Lauf  7/10 (R=167510): 1271.597 J brutto in 9.963060 s
+Bitonic Lauf  8/10 (R=13614): 1155.736 J brutto in 10.023721 s
+Rank    Lauf  8/10 (R=167510): 1275.462 J brutto in 9.946734 s
+Bitonic Lauf  9/10 (R=13614): 1151.776 J brutto in 10.057406 s
+Rank    Lauf  9/10 (R=167510): 1271.067 J brutto in 9.972870 s
+Bitonic Lauf 10/10 (R=13614): 1165.740 J brutto in 9.954651 s
+Rank    Lauf 10/10 (R=167510): 1259.020 J brutto in 9.943942 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 145.497 J / 10.004918 s = 14.54255 W
+
+Mittlere Leerlaufleistung: (14.55057 W + 14.54255 W) / 2 = 14.54656 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1143.996 J - 14.54656 W × 10.005248 s = 998.454 J
+Rank    Lauf  1: 1263.962 J - 14.54656 W × 9.976840 s = 1118.833 J
+Bitonic Lauf  2: 1149.827 J - 14.54656 W × 10.003513 s = 1004.310 J
+Rank    Lauf  2: 1259.552 J - 14.54656 W × 9.881196 s = 1115.815 J
+Bitonic Lauf  3: 1152.164 J - 14.54656 W × 10.001763 s = 1006.673 J
+Rank    Lauf  3: 1256.052 J - 14.54656 W × 9.869897 s = 1112.479 J
+Bitonic Lauf  4: 1143.472 J - 14.54656 W × 10.043116 s = 997.379 J
+Rank    Lauf  4: 1267.804 J - 14.54656 W × 9.939989 s = 1123.211 J
+Bitonic Lauf  5: 1158.664 J - 14.54656 W × 9.989794 s = 1013.347 J
+Rank    Lauf  5: 1260.527 J - 14.54656 W × 9.920658 s = 1116.216 J
+Bitonic Lauf  6: 1165.957 J - 14.54656 W × 10.061394 s = 1019.598 J
+Rank    Lauf  6: 1261.322 J - 14.54656 W × 9.968973 s = 1116.308 J
+Bitonic Lauf  7: 1156.487 J - 14.54656 W × 10.079919 s = 1009.859 J
+Rank    Lauf  7: 1271.597 J - 14.54656 W × 9.963060 s = 1126.669 J
+Bitonic Lauf  8: 1155.736 J - 14.54656 W × 10.023721 s = 1009.925 J
+Rank    Lauf  8: 1275.462 J - 14.54656 W × 9.946734 s = 1130.771 J
+Bitonic Lauf  9: 1151.776 J - 14.54656 W × 10.057406 s = 1005.475 J
+Rank    Lauf  9: 1271.067 J - 14.54656 W × 9.972870 s = 1125.996 J
+Bitonic Lauf 10: 1165.740 J - 14.54656 W × 9.954651 s = 1020.934 J
+Rank    Lauf 10: 1259.020 J - 14.54656 W × 9.943942 s = 1114.370 J
+------------------------------------------------
+
+Konfiguration 10/24
+
+Listenlänge n = 16, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.168 J / 10.004031 s = 14.51095 W
+
+Bitonic Lauf  1/10 (R=8359): 1166.030 J brutto in 10.047980 s
+Rank    Lauf  1/10 (R=167956): 990.893 J brutto in 9.989740 s
+Bitonic Lauf  2/10 (R=8359): 1163.865 J brutto in 10.063986 s
+Rank    Lauf  2/10 (R=167956): 984.255 J brutto in 9.903442 s
+Bitonic Lauf  3/10 (R=8359): 1165.950 J brutto in 10.099196 s
+Rank    Lauf  3/10 (R=167956): 987.457 J brutto in 9.914072 s
+Bitonic Lauf  4/10 (R=8359): 1170.276 J brutto in 10.073803 s
+Rank    Lauf  4/10 (R=167956): 995.918 J brutto in 9.983357 s
+Bitonic Lauf  5/10 (R=8359): 1159.908 J brutto in 10.039333 s
+Rank    Lauf  5/10 (R=167956): 992.526 J brutto in 9.982793 s
+Bitonic Lauf  6/10 (R=8359): 1167.662 J brutto in 10.083220 s
+Rank    Lauf  6/10 (R=167956): 983.804 J brutto in 9.945340 s
+Bitonic Lauf  7/10 (R=8359): 1156.080 J brutto in 10.005508 s
+Rank    Lauf  7/10 (R=167956): 994.838 J brutto in 9.930417 s
+Bitonic Lauf  8/10 (R=8359): 1156.033 J brutto in 10.007478 s
+Rank    Lauf  8/10 (R=167956): 985.351 J brutto in 9.908018 s
+Bitonic Lauf  9/10 (R=8359): 1171.189 J brutto in 10.101360 s
+Rank    Lauf  9/10 (R=167956): 996.422 J brutto in 9.963345 s
+Bitonic Lauf 10/10 (R=8359): 1157.347 J brutto in 10.045507 s
+Rank    Lauf 10/10 (R=167956): 997.287 J brutto in 9.946549 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 150.129 J / 10.004073 s = 15.00679 W
+
+Mittlere Leerlaufleistung: (14.51095 W + 15.00679 W) / 2 = 14.75887 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1166.030 J - 14.75887 W × 10.047980 s = 1017.733 J
+Rank    Lauf  1: 990.893 J - 14.75887 W × 9.989740 s = 843.456 J
+Bitonic Lauf  2: 1163.865 J - 14.75887 W × 10.063986 s = 1015.332 J
+Rank    Lauf  2: 984.255 J - 14.75887 W × 9.903442 s = 838.091 J
+Bitonic Lauf  3: 1165.950 J - 14.75887 W × 10.099196 s = 1016.897 J
+Rank    Lauf  3: 987.457 J - 14.75887 W × 9.914072 s = 841.137 J
+Bitonic Lauf  4: 1170.276 J - 14.75887 W × 10.073803 s = 1021.598 J
+Rank    Lauf  4: 995.918 J - 14.75887 W × 9.983357 s = 848.575 J
+Bitonic Lauf  5: 1159.908 J - 14.75887 W × 10.039333 s = 1011.739 J
+Rank    Lauf  5: 992.526 J - 14.75887 W × 9.982793 s = 845.191 J
+Bitonic Lauf  6: 1167.662 J - 14.75887 W × 10.083220 s = 1018.845 J
+Rank    Lauf  6: 983.804 J - 14.75887 W × 9.945340 s = 837.022 J
+Bitonic Lauf  7: 1156.080 J - 14.75887 W × 10.005508 s = 1008.410 J
+Rank    Lauf  7: 994.838 J - 14.75887 W × 9.930417 s = 848.276 J
+Bitonic Lauf  8: 1156.033 J - 14.75887 W × 10.007478 s = 1008.334 J
+Rank    Lauf  8: 985.351 J - 14.75887 W × 9.908018 s = 839.120 J
+Bitonic Lauf  9: 1171.189 J - 14.75887 W × 10.101360 s = 1022.104 J
+Rank    Lauf  9: 996.422 J - 14.75887 W × 9.963345 s = 849.374 J
+Bitonic Lauf 10: 1157.347 J - 14.75887 W × 10.045507 s = 1009.087 J
+Rank    Lauf 10: 997.287 J - 14.75887 W × 9.946549 s = 850.487 J
+------------------------------------------------
+
+Konfiguration 11/24
+
+Listenlänge n = 16, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.876 J / 10.004002 s = 14.68173 W
+
+Bitonic Lauf  1/10 (R=8250): 1167.955 J brutto in 10.004582 s
+Rank    Lauf  1/10 (R=168216): 1187.405 J brutto in 9.905407 s
+Bitonic Lauf  2/10 (R=8250): 1171.729 J brutto in 9.919025 s
+Rank    Lauf  2/10 (R=168216): 1184.165 J brutto in 9.957515 s
+Bitonic Lauf  3/10 (R=8250): 1174.077 J brutto in 9.978313 s
+Rank    Lauf  3/10 (R=168216): 1211.372 J brutto in 9.964808 s
+Bitonic Lauf  4/10 (R=8250): 1166.665 J brutto in 9.940767 s
+Rank    Lauf  4/10 (R=168216): 1209.208 J brutto in 9.927621 s
+Bitonic Lauf  5/10 (R=8250): 1166.723 J brutto in 9.924362 s
+Rank    Lauf  5/10 (R=168216): 1200.206 J brutto in 9.893419 s
+Bitonic Lauf  6/10 (R=8250): 1178.056 J brutto in 9.974083 s
+Rank    Lauf  6/10 (R=168216): 1189.884 J brutto in 9.869653 s
+Bitonic Lauf  7/10 (R=8250): 1165.691 J brutto in 9.877059 s
+Rank    Lauf  7/10 (R=168216): 1206.158 J brutto in 9.846052 s
+Bitonic Lauf  8/10 (R=8250): 1174.860 J brutto in 9.957210 s
+Rank    Lauf  8/10 (R=168216): 1206.282 J brutto in 9.968098 s
+Bitonic Lauf  9/10 (R=8250): 1183.444 J brutto in 10.014786 s
+Rank    Lauf  9/10 (R=168216): 1210.205 J brutto in 9.961444 s
+Bitonic Lauf 10/10 (R=8250): 1171.989 J brutto in 9.936847 s
+Rank    Lauf 10/10 (R=168216): 1215.646 J brutto in 9.947408 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 149.339 J / 10.004089 s = 14.92780 W
+
+Mittlere Leerlaufleistung: (14.68173 W + 14.92780 W) / 2 = 14.80476 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1167.955 J - 14.80476 W × 10.004582 s = 1019.840 J
+Rank    Lauf  1: 1187.405 J - 14.80476 W × 9.905407 s = 1040.758 J
+Bitonic Lauf  2: 1171.729 J - 14.80476 W × 9.919025 s = 1024.880 J
+Rank    Lauf  2: 1184.165 J - 14.80476 W × 9.957515 s = 1036.746 J
+Bitonic Lauf  3: 1174.077 J - 14.80476 W × 9.978313 s = 1026.350 J
+Rank    Lauf  3: 1211.372 J - 14.80476 W × 9.964808 s = 1063.845 J
+Bitonic Lauf  4: 1166.665 J - 14.80476 W × 9.940767 s = 1019.494 J
+Rank    Lauf  4: 1209.208 J - 14.80476 W × 9.927621 s = 1062.232 J
+Bitonic Lauf  5: 1166.723 J - 14.80476 W × 9.924362 s = 1019.795 J
+Rank    Lauf  5: 1200.206 J - 14.80476 W × 9.893419 s = 1053.736 J
+Bitonic Lauf  6: 1178.056 J - 14.80476 W × 9.974083 s = 1030.392 J
+Rank    Lauf  6: 1189.884 J - 14.80476 W × 9.869653 s = 1043.766 J
+Bitonic Lauf  7: 1165.691 J - 14.80476 W × 9.877059 s = 1019.464 J
+Rank    Lauf  7: 1206.158 J - 14.80476 W × 9.846052 s = 1060.390 J
+Bitonic Lauf  8: 1174.860 J - 14.80476 W × 9.957210 s = 1027.446 J
+Rank    Lauf  8: 1206.282 J - 14.80476 W × 9.968098 s = 1058.707 J
+Bitonic Lauf  9: 1183.444 J - 14.80476 W × 10.014786 s = 1035.177 J
+Rank    Lauf  9: 1210.205 J - 14.80476 W × 9.961444 s = 1062.728 J
+Bitonic Lauf 10: 1171.989 J - 14.80476 W × 9.936847 s = 1024.876 J
+Rank    Lauf 10: 1215.646 J - 14.80476 W × 9.947408 s = 1068.377 J
+------------------------------------------------
+
+Konfiguration 12/24
+
+Listenlänge n = 16, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.888 J / 10.005107 s = 14.68130 W
+
+Bitonic Lauf  1/10 (R=8181): 1244.261 J brutto in 10.006824 s
+Rank    Lauf  1/10 (R=166971): 1706.558 J brutto in 9.949587 s
+Bitonic Lauf  2/10 (R=8181): 1232.880 J brutto in 9.974164 s
+Rank    Lauf  2/10 (R=166971): 1725.138 J brutto in 9.963412 s
+Bitonic Lauf  3/10 (R=8181): 1263.329 J brutto in 9.977985 s
+Rank    Lauf  3/10 (R=166971): 1736.185 J brutto in 9.990612 s
+Bitonic Lauf  4/10 (R=8181): 1263.898 J brutto in 9.986214 s
+Rank    Lauf  4/10 (R=166971): 1723.329 J brutto in 9.948046 s
+Bitonic Lauf  5/10 (R=8181): 1265.950 J brutto in 9.959303 s
+Rank    Lauf  5/10 (R=166971): 1739.620 J brutto in 9.975043 s
+Bitonic Lauf  6/10 (R=8181): 1266.648 J brutto in 10.030880 s
+Rank    Lauf  6/10 (R=166971): 1742.131 J brutto in 9.949162 s
+Bitonic Lauf  7/10 (R=8181): 1257.724 J brutto in 9.921188 s
+Rank    Lauf  7/10 (R=166971): 1744.627 J brutto in 9.946143 s
+Bitonic Lauf  8/10 (R=8181): 1255.833 J brutto in 9.910482 s
+Rank    Lauf  8/10 (R=166971): 1728.525 J brutto in 9.927864 s
+Bitonic Lauf  9/10 (R=8181): 1256.841 J brutto in 9.911038 s
+Rank    Lauf  9/10 (R=166971): 1739.980 J brutto in 9.970890 s
+Bitonic Lauf 10/10 (R=8181): 1279.643 J brutto in 10.069677 s
+Rank    Lauf 10/10 (R=166971): 1739.753 J brutto in 10.044024 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 149.591 J / 10.007944 s = 14.94723 W
+
+Mittlere Leerlaufleistung: (14.68130 W + 14.94723 W) / 2 = 14.81426 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1244.261 J - 14.81426 W × 10.006824 s = 1096.017 J
+Rank    Lauf  1: 1706.558 J - 14.81426 W × 9.949587 s = 1559.162 J
+Bitonic Lauf  2: 1232.880 J - 14.81426 W × 9.974164 s = 1085.120 J
+Rank    Lauf  2: 1725.138 J - 14.81426 W × 9.963412 s = 1577.537 J
+Bitonic Lauf  3: 1263.329 J - 14.81426 W × 9.977985 s = 1115.512 J
+Rank    Lauf  3: 1736.185 J - 14.81426 W × 9.990612 s = 1588.181 J
+Bitonic Lauf  4: 1263.898 J - 14.81426 W × 9.986214 s = 1115.960 J
+Rank    Lauf  4: 1723.329 J - 14.81426 W × 9.948046 s = 1575.956 J
+Bitonic Lauf  5: 1265.950 J - 14.81426 W × 9.959303 s = 1118.410 J
+Rank    Lauf  5: 1739.620 J - 14.81426 W × 9.975043 s = 1591.847 J
+Bitonic Lauf  6: 1266.648 J - 14.81426 W × 10.030880 s = 1118.048 J
+Rank    Lauf  6: 1742.131 J - 14.81426 W × 9.949162 s = 1594.741 J
+Bitonic Lauf  7: 1257.724 J - 14.81426 W × 9.921188 s = 1110.749 J
+Rank    Lauf  7: 1744.627 J - 14.81426 W × 9.946143 s = 1597.282 J
+Bitonic Lauf  8: 1255.833 J - 14.81426 W × 9.910482 s = 1109.017 J
+Rank    Lauf  8: 1728.525 J - 14.81426 W × 9.927864 s = 1581.451 J
+Bitonic Lauf  9: 1256.841 J - 14.81426 W × 9.911038 s = 1110.016 J
+Rank    Lauf  9: 1739.980 J - 14.81426 W × 9.970890 s = 1592.269 J
+Bitonic Lauf 10: 1279.643 J - 14.81426 W × 10.069677 s = 1130.468 J
+Rank    Lauf 10: 1739.753 J - 14.81426 W × 10.044024 s = 1590.958 J
+------------------------------------------------
+
+Konfiguration 13/24
+
+Listenlänge n = 32, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 147.359 J / 10.004089 s = 14.72988 W
+
+Bitonic Lauf  1/10 (R=5512): 1175.234 J brutto in 10.019880 s
+Rank    Lauf  1/10 (R=168722): 1184.887 J brutto in 10.055704 s
+Bitonic Lauf  2/10 (R=5512): 1179.269 J brutto in 9.977373 s
+Rank    Lauf  2/10 (R=168722): 1197.804 J brutto in 10.043673 s
+Bitonic Lauf  3/10 (R=5512): 1167.267 J brutto in 9.935861 s
+Rank    Lauf  3/10 (R=168722): 1186.932 J brutto in 10.013460 s
+Bitonic Lauf  4/10 (R=5512): 1181.027 J brutto in 9.952026 s
+Rank    Lauf  4/10 (R=168722): 1189.372 J brutto in 10.005278 s
+Bitonic Lauf  5/10 (R=5512): 1193.494 J brutto in 10.066349 s
+Rank    Lauf  5/10 (R=168722): 1176.771 J brutto in 9.961230 s
+Bitonic Lauf  6/10 (R=5512): 1193.941 J brutto in 10.044000 s
+Rank    Lauf  6/10 (R=168722): 1189.282 J brutto in 10.053052 s
+Bitonic Lauf  7/10 (R=5512): 1181.251 J brutto in 9.955527 s
+Rank    Lauf  7/10 (R=168722): 1188.431 J brutto in 10.000295 s
+Bitonic Lauf  8/10 (R=5512): 1180.196 J brutto in 9.982580 s
+Rank    Lauf  8/10 (R=168722): 1191.445 J brutto in 10.003224 s
+Bitonic Lauf  9/10 (R=5512): 1183.567 J brutto in 10.012138 s
+Rank    Lauf  9/10 (R=168722): 1202.057 J brutto in 10.087487 s
+Bitonic Lauf 10/10 (R=5512): 1183.771 J brutto in 9.994411 s
+Rank    Lauf 10/10 (R=168722): 1198.724 J brutto in 10.040228 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 146.703 J / 10.005522 s = 14.66220 W
+
+Mittlere Leerlaufleistung: (14.72988 W + 14.66220 W) / 2 = 14.69604 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1175.234 J - 14.69604 W × 10.019880 s = 1027.981 J
+Rank    Lauf  1: 1184.887 J - 14.69604 W × 10.055704 s = 1037.108 J
+Bitonic Lauf  2: 1179.269 J - 14.69604 W × 9.977373 s = 1032.641 J
+Rank    Lauf  2: 1197.804 J - 14.69604 W × 10.043673 s = 1050.202 J
+Bitonic Lauf  3: 1167.267 J - 14.69604 W × 9.935861 s = 1021.249 J
+Rank    Lauf  3: 1186.932 J - 14.69604 W × 10.013460 s = 1039.774 J
+Bitonic Lauf  4: 1181.027 J - 14.69604 W × 9.952026 s = 1034.772 J
+Rank    Lauf  4: 1189.372 J - 14.69604 W × 10.005278 s = 1042.334 J
+Bitonic Lauf  5: 1193.494 J - 14.69604 W × 10.066349 s = 1045.559 J
+Rank    Lauf  5: 1176.771 J - 14.69604 W × 9.961230 s = 1030.380 J
+Bitonic Lauf  6: 1193.941 J - 14.69604 W × 10.044000 s = 1046.334 J
+Rank    Lauf  6: 1189.282 J - 14.69604 W × 10.053052 s = 1041.542 J
+Bitonic Lauf  7: 1181.251 J - 14.69604 W × 9.955527 s = 1034.944 J
+Rank    Lauf  7: 1188.431 J - 14.69604 W × 10.000295 s = 1041.466 J
+Bitonic Lauf  8: 1180.196 J - 14.69604 W × 9.982580 s = 1033.492 J
+Rank    Lauf  8: 1191.445 J - 14.69604 W × 10.003224 s = 1044.437 J
+Bitonic Lauf  9: 1183.567 J - 14.69604 W × 10.012138 s = 1036.428 J
+Rank    Lauf  9: 1202.057 J - 14.69604 W × 10.087487 s = 1053.811 J
+Bitonic Lauf 10: 1183.771 J - 14.69604 W × 9.994411 s = 1036.893 J
+Rank    Lauf 10: 1198.724 J - 14.69604 W × 10.040228 s = 1051.172 J
+------------------------------------------------
+
+Konfiguration 14/24
+
+Listenlänge n = 32, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 145.728 J / 10.004032 s = 14.56693 W
+
+Bitonic Lauf  1/10 (R=5538): 1204.427 J brutto in 10.066185 s
+Rank    Lauf  1/10 (R=167107): 1361.553 J brutto in 9.890050 s
+Bitonic Lauf  2/10 (R=5538): 1194.667 J brutto in 9.956312 s
+Rank    Lauf  2/10 (R=167107): 1361.975 J brutto in 9.901728 s
+Bitonic Lauf  3/10 (R=5538): 1196.654 J brutto in 9.995740 s
+Rank    Lauf  3/10 (R=167107): 1362.299 J brutto in 9.949875 s
+Bitonic Lauf  4/10 (R=5538): 1197.191 J brutto in 9.982921 s
+Rank    Lauf  4/10 (R=167107): 1362.848 J brutto in 9.914296 s
+Bitonic Lauf  5/10 (R=5538): 1198.725 J brutto in 9.929420 s
+Rank    Lauf  5/10 (R=167107): 1367.878 J brutto in 9.892946 s
+Bitonic Lauf  6/10 (R=5538): 1186.283 J brutto in 9.931511 s
+Rank    Lauf  6/10 (R=167107): 1367.787 J brutto in 9.854214 s
+Bitonic Lauf  7/10 (R=5538): 1187.668 J brutto in 9.893921 s
+Rank    Lauf  7/10 (R=167107): 1353.747 J brutto in 9.853485 s
+Bitonic Lauf  8/10 (R=5538): 1200.301 J brutto in 9.928096 s
+Rank    Lauf  8/10 (R=167107): 1374.834 J brutto in 9.986084 s
+Bitonic Lauf  9/10 (R=5538): 1197.427 J brutto in 10.006515 s
+Rank    Lauf  9/10 (R=167107): 1376.232 J brutto in 9.973665 s
+Bitonic Lauf 10/10 (R=5538): 1195.520 J brutto in 10.018940 s
+Rank    Lauf 10/10 (R=167107): 1363.664 J brutto in 9.940573 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 146.868 J / 10.004105 s = 14.68077 W
+
+Mittlere Leerlaufleistung: (14.56693 W + 14.68077 W) / 2 = 14.62385 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1204.427 J - 14.62385 W × 10.066185 s = 1057.221 J
+Rank    Lauf  1: 1361.553 J - 14.62385 W × 9.890050 s = 1216.922 J
+Bitonic Lauf  2: 1194.667 J - 14.62385 W × 9.956312 s = 1049.067 J
+Rank    Lauf  2: 1361.975 J - 14.62385 W × 9.901728 s = 1217.174 J
+Bitonic Lauf  3: 1196.654 J - 14.62385 W × 9.995740 s = 1050.478 J
+Rank    Lauf  3: 1362.299 J - 14.62385 W × 9.949875 s = 1216.794 J
+Bitonic Lauf  4: 1197.191 J - 14.62385 W × 9.982921 s = 1051.202 J
+Rank    Lauf  4: 1362.848 J - 14.62385 W × 9.914296 s = 1217.863 J
+Bitonic Lauf  5: 1198.725 J - 14.62385 W × 9.929420 s = 1053.519 J
+Rank    Lauf  5: 1367.878 J - 14.62385 W × 9.892946 s = 1223.205 J
+Bitonic Lauf  6: 1186.283 J - 14.62385 W × 9.931511 s = 1041.046 J
+Rank    Lauf  6: 1367.787 J - 14.62385 W × 9.854214 s = 1223.680 J
+Bitonic Lauf  7: 1187.668 J - 14.62385 W × 9.893921 s = 1042.981 J
+Rank    Lauf  7: 1353.747 J - 14.62385 W × 9.853485 s = 1209.651 J
+Bitonic Lauf  8: 1200.301 J - 14.62385 W × 9.928096 s = 1055.114 J
+Rank    Lauf  8: 1374.834 J - 14.62385 W × 9.986084 s = 1228.799 J
+Bitonic Lauf  9: 1197.427 J - 14.62385 W × 10.006515 s = 1051.093 J
+Rank    Lauf  9: 1376.232 J - 14.62385 W × 9.973665 s = 1230.379 J
+Bitonic Lauf 10: 1195.520 J - 14.62385 W × 10.018940 s = 1049.005 J
+Rank    Lauf 10: 1363.664 J - 14.62385 W × 9.940573 s = 1218.295 J
+------------------------------------------------
+
+Konfiguration 15/24
+
+Listenlänge n = 32, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 146.704 J / 10.004823 s = 14.66333 W
+
+Bitonic Lauf  1/10 (R=5506): 1351.949 J brutto in 9.982154 s
+Rank    Lauf  1/10 (R=77650): 2526.801 J brutto in 10.013881 s
+Bitonic Lauf  2/10 (R=5506): 1352.423 J brutto in 9.938507 s
+Rank    Lauf  2/10 (R=77650): 2555.561 J brutto in 10.012994 s
+Bitonic Lauf  3/10 (R=5506): 1353.462 J brutto in 9.957929 s
+Rank    Lauf  3/10 (R=77650): 2535.895 J brutto in 10.013140 s
+Bitonic Lauf  4/10 (R=5506): 1381.316 J brutto in 9.945073 s
+Rank    Lauf  4/10 (R=77650): 2545.019 J brutto in 10.014609 s
+Bitonic Lauf  5/10 (R=5506): 1373.765 J brutto in 9.942388 s
+Rank    Lauf  5/10 (R=77650): 2546.024 J brutto in 10.016357 s
+Bitonic Lauf  6/10 (R=5506): 1384.006 J brutto in 10.091612 s
+Rank    Lauf  6/10 (R=77650): 2537.951 J brutto in 10.026026 s
+Bitonic Lauf  7/10 (R=5506): 1375.651 J brutto in 9.981828 s
+Rank    Lauf  7/10 (R=77650): 2537.930 J brutto in 10.025198 s
+Bitonic Lauf  8/10 (R=5506): 1380.149 J brutto in 9.953754 s
+Rank    Lauf  8/10 (R=77650): 2539.012 J brutto in 10.027000 s
+Bitonic Lauf  9/10 (R=5506): 1394.310 J brutto in 10.024061 s
+Rank    Lauf  9/10 (R=77650): 2546.121 J brutto in 10.025448 s
+Bitonic Lauf 10/10 (R=5506): 1376.096 J brutto in 10.002959 s
+Rank    Lauf 10/10 (R=77650): 2541.726 J brutto in 10.025029 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 150.803 J / 10.004742 s = 15.07315 W
+
+Mittlere Leerlaufleistung: (14.66333 W + 15.07315 W) / 2 = 14.86824 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1351.949 J - 14.86824 W × 9.982154 s = 1203.532 J
+Rank    Lauf  1: 2526.801 J - 14.86824 W × 10.013881 s = 2377.912 J
+Bitonic Lauf  2: 1352.423 J - 14.86824 W × 9.938507 s = 1204.655 J
+Rank    Lauf  2: 2555.561 J - 14.86824 W × 10.012994 s = 2406.685 J
+Bitonic Lauf  3: 1353.462 J - 14.86824 W × 9.957929 s = 1205.405 J
+Rank    Lauf  3: 2535.895 J - 14.86824 W × 10.013140 s = 2387.017 J
+Bitonic Lauf  4: 1381.316 J - 14.86824 W × 9.945073 s = 1233.450 J
+Rank    Lauf  4: 2545.019 J - 14.86824 W × 10.014609 s = 2396.119 J
+Bitonic Lauf  5: 1373.765 J - 14.86824 W × 9.942388 s = 1225.939 J
+Rank    Lauf  5: 2546.024 J - 14.86824 W × 10.016357 s = 2397.098 J
+Bitonic Lauf  6: 1384.006 J - 14.86824 W × 10.091612 s = 1233.961 J
+Rank    Lauf  6: 2537.951 J - 14.86824 W × 10.026026 s = 2388.882 J
+Bitonic Lauf  7: 1375.651 J - 14.86824 W × 9.981828 s = 1227.239 J
+Rank    Lauf  7: 2537.930 J - 14.86824 W × 10.025198 s = 2388.873 J
+Bitonic Lauf  8: 1380.149 J - 14.86824 W × 9.953754 s = 1232.154 J
+Rank    Lauf  8: 2539.012 J - 14.86824 W × 10.027000 s = 2389.928 J
+Bitonic Lauf  9: 1394.310 J - 14.86824 W × 10.024061 s = 1245.270 J
+Rank    Lauf  9: 2546.121 J - 14.86824 W × 10.025448 s = 2397.060 J
+Bitonic Lauf 10: 1376.096 J - 14.86824 W × 10.002959 s = 1227.370 J
+Rank    Lauf 10: 2541.726 J - 14.86824 W × 10.025029 s = 2392.671 J
+------------------------------------------------
+
+Konfiguration 16/24
+
+Listenlänge n = 64, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 148.436 J / 10.006990 s = 14.83323 W
+
+Bitonic Lauf  1/10 (R=3627): 1099.165 J brutto in 9.999538 s
+Rank    Lauf  1/10 (R=168398): 1260.619 J brutto in 9.889764 s
+Bitonic Lauf  2/10 (R=3627): 1097.371 J brutto in 10.048838 s
+Rank    Lauf  2/10 (R=168398): 1260.316 J brutto in 9.907439 s
+Bitonic Lauf  3/10 (R=3627): 1103.229 J brutto in 9.990758 s
+Rank    Lauf  3/10 (R=168398): 1274.475 J brutto in 9.965243 s
+Bitonic Lauf  4/10 (R=3627): 1107.645 J brutto in 10.049854 s
+Rank    Lauf  4/10 (R=168398): 1262.859 J brutto in 9.898506 s
+Bitonic Lauf  5/10 (R=3627): 1095.631 J brutto in 10.059947 s
+Rank    Lauf  5/10 (R=168398): 1274.124 J brutto in 9.926182 s
+Bitonic Lauf  6/10 (R=3627): 1103.070 J brutto in 10.011194 s
+Rank    Lauf  6/10 (R=168398): 1263.491 J brutto in 9.906098 s
+Bitonic Lauf  7/10 (R=3627): 1107.696 J brutto in 10.064970 s
+Rank    Lauf  7/10 (R=168398): 1264.340 J brutto in 9.941691 s
+Bitonic Lauf  8/10 (R=3627): 1100.700 J brutto in 10.028247 s
+Rank    Lauf  8/10 (R=168398): 1273.457 J brutto in 9.989268 s
+Bitonic Lauf  9/10 (R=3627): 1109.103 J brutto in 10.052416 s
+Rank    Lauf  9/10 (R=168398): 1251.106 J brutto in 9.843717 s
+Bitonic Lauf 10/10 (R=3627): 1100.799 J brutto in 9.985270 s
+Rank    Lauf 10/10 (R=168398): 1274.719 J brutto in 9.914335 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 145.126 J / 10.004152 s = 14.50658 W
+
+Mittlere Leerlaufleistung: (14.83323 W + 14.50658 W) / 2 = 14.66990 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1099.165 J - 14.66990 W × 9.999538 s = 952.473 J
+Rank    Lauf  1: 1260.619 J - 14.66990 W × 9.889764 s = 1115.537 J
+Bitonic Lauf  2: 1097.371 J - 14.66990 W × 10.048838 s = 949.956 J
+Rank    Lauf  2: 1260.316 J - 14.66990 W × 9.907439 s = 1114.975 J
+Bitonic Lauf  3: 1103.229 J - 14.66990 W × 9.990758 s = 956.666 J
+Rank    Lauf  3: 1274.475 J - 14.66990 W × 9.965243 s = 1128.286 J
+Bitonic Lauf  4: 1107.645 J - 14.66990 W × 10.049854 s = 960.215 J
+Rank    Lauf  4: 1262.859 J - 14.66990 W × 9.898506 s = 1117.649 J
+Bitonic Lauf  5: 1095.631 J - 14.66990 W × 10.059947 s = 948.053 J
+Rank    Lauf  5: 1274.124 J - 14.66990 W × 9.926182 s = 1128.508 J
+Bitonic Lauf  6: 1103.070 J - 14.66990 W × 10.011194 s = 956.207 J
+Rank    Lauf  6: 1263.491 J - 14.66990 W × 9.906098 s = 1118.169 J
+Bitonic Lauf  7: 1107.696 J - 14.66990 W × 10.064970 s = 960.044 J
+Rank    Lauf  7: 1264.340 J - 14.66990 W × 9.941691 s = 1118.496 J
+Bitonic Lauf  8: 1100.700 J - 14.66990 W × 10.028247 s = 953.587 J
+Rank    Lauf  8: 1273.457 J - 14.66990 W × 9.989268 s = 1126.915 J
+Bitonic Lauf  9: 1109.103 J - 14.66990 W × 10.052416 s = 961.635 J
+Rank    Lauf  9: 1251.106 J - 14.66990 W × 9.843717 s = 1106.700 J
+Bitonic Lauf 10: 1100.799 J - 14.66990 W × 9.985270 s = 954.316 J
+Rank    Lauf 10: 1274.719 J - 14.66990 W × 9.914335 s = 1129.277 J
+------------------------------------------------
+
+Konfiguration 17/24
+
+Listenlänge n = 64, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 144.475 J / 10.005168 s = 14.44004 W
+
+Bitonic Lauf  1/10 (R=3631): 1159.538 J brutto in 10.040127 s
+Rank    Lauf  1/10 (R=143880): 2375.249 J brutto in 10.008109 s
+Bitonic Lauf  2/10 (R=3631): 1192.218 J brutto in 10.013519 s
+Rank    Lauf  2/10 (R=143880): 2354.403 J brutto in 10.027387 s
+Bitonic Lauf  3/10 (R=3631): 1192.302 J brutto in 10.036391 s
+Rank    Lauf  3/10 (R=143880): 2380.761 J brutto in 10.027490 s
+Bitonic Lauf  4/10 (R=3631): 1213.299 J brutto in 9.989514 s
+Rank    Lauf  4/10 (R=143880): 2378.862 J brutto in 10.027561 s
+Bitonic Lauf  5/10 (R=3631): 1207.715 J brutto in 10.020273 s
+Rank    Lauf  5/10 (R=143880): 2390.991 J brutto in 10.026469 s
+Bitonic Lauf  6/10 (R=3631): 1204.055 J brutto in 10.010304 s
+Rank    Lauf  6/10 (R=143880): 2375.001 J brutto in 10.026505 s
+Bitonic Lauf  7/10 (R=3631): 1230.998 J brutto in 9.994395 s
+Rank    Lauf  7/10 (R=143880): 2371.991 J brutto in 10.026026 s
+Bitonic Lauf  8/10 (R=3631): 1234.495 J brutto in 10.026682 s
+Rank    Lauf  8/10 (R=143880): 2378.308 J brutto in 10.025483 s
+Bitonic Lauf  9/10 (R=3631): 1214.876 J brutto in 10.034753 s
+Rank    Lauf  9/10 (R=143880): 2384.890 J brutto in 10.027493 s
+Bitonic Lauf 10/10 (R=3631): 1222.568 J brutto in 10.006688 s
+Rank    Lauf 10/10 (R=143880): 2374.589 J brutto in 10.026985 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 152.557 J / 10.005061 s = 15.24798 W
+
+Mittlere Leerlaufleistung: (14.44004 W + 15.24798 W) / 2 = 14.84401 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1159.538 J - 14.84401 W × 10.040127 s = 1010.502 J
+Rank    Lauf  1: 2375.249 J - 14.84401 W × 10.008109 s = 2226.689 J
+Bitonic Lauf  2: 1192.218 J - 14.84401 W × 10.013519 s = 1043.577 J
+Rank    Lauf  2: 2354.403 J - 14.84401 W × 10.027387 s = 2205.556 J
+Bitonic Lauf  3: 1192.302 J - 14.84401 W × 10.036391 s = 1043.322 J
+Rank    Lauf  3: 2380.761 J - 14.84401 W × 10.027490 s = 2231.913 J
+Bitonic Lauf  4: 1213.299 J - 14.84401 W × 9.989514 s = 1065.015 J
+Rank    Lauf  4: 2378.862 J - 14.84401 W × 10.027561 s = 2230.013 J
+Bitonic Lauf  5: 1207.715 J - 14.84401 W × 10.020273 s = 1058.974 J
+Rank    Lauf  5: 2390.991 J - 14.84401 W × 10.026469 s = 2242.158 J
+Bitonic Lauf  6: 1204.055 J - 14.84401 W × 10.010304 s = 1055.462 J
+Rank    Lauf  6: 2375.001 J - 14.84401 W × 10.026505 s = 2226.167 J
+Bitonic Lauf  7: 1230.998 J - 14.84401 W × 9.994395 s = 1082.641 J
+Rank    Lauf  7: 2371.991 J - 14.84401 W × 10.026026 s = 2223.165 J
+Bitonic Lauf  8: 1234.495 J - 14.84401 W × 10.026682 s = 1085.659 J
+Rank    Lauf  8: 2378.308 J - 14.84401 W × 10.025483 s = 2229.490 J
+Bitonic Lauf  9: 1214.876 J - 14.84401 W × 10.034753 s = 1065.920 J
+Rank    Lauf  9: 2384.890 J - 14.84401 W × 10.027493 s = 2236.042 J
+Bitonic Lauf 10: 1222.568 J - 14.84401 W × 10.006688 s = 1074.029 J
+Rank    Lauf 10: 2374.589 J - 14.84401 W × 10.026985 s = 2225.748 J
+------------------------------------------------
+
+Konfiguration 18/24
+
+Listenlänge n = 64, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 149.124 J / 10.004772 s = 14.90529 W
+
+Bitonic Lauf  1/10 (R=3633): 1411.386 J brutto in 10.042222 s
+Rank    Lauf  1/10 (R=22530): 2796.454 J brutto in 10.005969 s
+Bitonic Lauf  2/10 (R=3633): 1448.892 J brutto in 10.136600 s
+Rank    Lauf  2/10 (R=22530): 2806.707 J brutto in 10.005776 s
+Bitonic Lauf  3/10 (R=3633): 1431.207 J brutto in 10.080177 s
+Rank    Lauf  3/10 (R=22530): 2816.095 J brutto in 10.006135 s
+Bitonic Lauf  4/10 (R=3633): 1435.171 J brutto in 10.081333 s
+Rank    Lauf  4/10 (R=22530): 2820.250 J brutto in 10.005858 s
+Bitonic Lauf  5/10 (R=3633): 1426.939 J brutto in 10.047120 s
+Rank    Lauf  5/10 (R=22530): 2841.434 J brutto in 10.006414 s
+Bitonic Lauf  6/10 (R=3633): 1426.184 J brutto in 10.018065 s
+Rank    Lauf  6/10 (R=22530): 2825.744 J brutto in 10.005328 s
+Bitonic Lauf  7/10 (R=3633): 1430.838 J brutto in 9.989902 s
+Rank    Lauf  7/10 (R=22530): 2824.037 J brutto in 10.006686 s
+Bitonic Lauf  8/10 (R=3633): 1448.770 J brutto in 10.085193 s
+Rank    Lauf  8/10 (R=22530): 2826.196 J brutto in 10.005843 s
+Bitonic Lauf  9/10 (R=3633): 1445.747 J brutto in 10.061077 s
+Rank    Lauf  9/10 (R=22530): 2828.722 J brutto in 10.005276 s
+Bitonic Lauf 10/10 (R=3633): 1428.081 J brutto in 10.057338 s
+Rank    Lauf 10/10 (R=22530): 2819.333 J brutto in 10.004948 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 153.887 J / 10.004133 s = 15.38234 W
+
+Mittlere Leerlaufleistung: (14.90529 W + 15.38234 W) / 2 = 15.14381 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1411.386 J - 15.14381 W × 10.042222 s = 1259.308 J
+Rank    Lauf  1: 2796.454 J - 15.14381 W × 10.005969 s = 2644.925 J
+Bitonic Lauf  2: 1448.892 J - 15.14381 W × 10.136600 s = 1295.385 J
+Rank    Lauf  2: 2806.707 J - 15.14381 W × 10.005776 s = 2655.181 J
+Bitonic Lauf  3: 1431.207 J - 15.14381 W × 10.080177 s = 1278.555 J
+Rank    Lauf  3: 2816.095 J - 15.14381 W × 10.006135 s = 2664.564 J
+Bitonic Lauf  4: 1435.171 J - 15.14381 W × 10.081333 s = 1282.501 J
+Rank    Lauf  4: 2820.250 J - 15.14381 W × 10.005858 s = 2668.723 J
+Bitonic Lauf  5: 1426.939 J - 15.14381 W × 10.047120 s = 1274.787 J
+Rank    Lauf  5: 2841.434 J - 15.14381 W × 10.006414 s = 2689.899 J
+Bitonic Lauf  6: 1426.184 J - 15.14381 W × 10.018065 s = 1274.472 J
+Rank    Lauf  6: 2825.744 J - 15.14381 W × 10.005328 s = 2674.225 J
+Bitonic Lauf  7: 1430.838 J - 15.14381 W × 9.989902 s = 1279.553 J
+Rank    Lauf  7: 2824.037 J - 15.14381 W × 10.006686 s = 2672.498 J
+Bitonic Lauf  8: 1448.770 J - 15.14381 W × 10.085193 s = 1296.042 J
+Rank    Lauf  8: 2826.196 J - 15.14381 W × 10.005843 s = 2674.669 J
+Bitonic Lauf  9: 1445.747 J - 15.14381 W × 10.061077 s = 1293.384 J
+Rank    Lauf  9: 2828.722 J - 15.14381 W × 10.005276 s = 2677.204 J
+Bitonic Lauf 10: 1428.081 J - 15.14381 W × 10.057338 s = 1275.775 J
+Rank    Lauf 10: 2819.333 J - 15.14381 W × 10.004948 s = 2667.820 J
+------------------------------------------------
+
+Konfiguration 19/24
+
+Listenlänge n = 128, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 149.234 J / 10.005383 s = 14.91537 W
+
+Bitonic Lauf  1/10 (R=2717): 1111.754 J brutto in 9.962497 s
+Rank    Lauf  1/10 (R=168316): 1684.014 J brutto in 10.030643 s
+Bitonic Lauf  2/10 (R=2717): 1113.567 J brutto in 10.009013 s
+Rank    Lauf  2/10 (R=168316): 1672.828 J brutto in 10.004139 s
+Bitonic Lauf  3/10 (R=2717): 1122.903 J brutto in 10.014610 s
+Rank    Lauf  3/10 (R=168316): 1688.653 J brutto in 10.055183 s
+Bitonic Lauf  4/10 (R=2717): 1134.800 J brutto in 9.969723 s
+Rank    Lauf  4/10 (R=168316): 1678.610 J brutto in 9.997092 s
+Bitonic Lauf  5/10 (R=2717): 1115.566 J brutto in 9.987321 s
+Rank    Lauf  5/10 (R=168316): 1689.040 J brutto in 10.111538 s
+Bitonic Lauf  6/10 (R=2717): 1116.015 J brutto in 9.955879 s
+Rank    Lauf  6/10 (R=168316): 1687.950 J brutto in 10.023773 s
+Bitonic Lauf  7/10 (R=2717): 1113.286 J brutto in 10.001467 s
+Rank    Lauf  7/10 (R=168316): 1676.080 J brutto in 10.028351 s
+Bitonic Lauf  8/10 (R=2717): 1134.001 J brutto in 9.988522 s
+Rank    Lauf  8/10 (R=168316): 1672.183 J brutto in 10.045737 s
+Bitonic Lauf  9/10 (R=2717): 1134.710 J brutto in 9.952202 s
+Rank    Lauf  9/10 (R=168316): 1684.168 J brutto in 10.117238 s
+Bitonic Lauf 10/10 (R=2717): 1141.044 J brutto in 10.040592 s
+Rank    Lauf 10/10 (R=168316): 1688.398 J brutto in 10.084964 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 147.435 J / 10.005408 s = 14.73553 W
+
+Mittlere Leerlaufleistung: (14.91537 W + 14.73553 W) / 2 = 14.82545 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1111.754 J - 14.82545 W × 9.962497 s = 964.055 J
+Rank    Lauf  1: 1684.014 J - 14.82545 W × 10.030643 s = 1535.305 J
+Bitonic Lauf  2: 1113.567 J - 14.82545 W × 10.009013 s = 965.179 J
+Rank    Lauf  2: 1672.828 J - 14.82545 W × 10.004139 s = 1524.512 J
+Bitonic Lauf  3: 1122.903 J - 14.82545 W × 10.014610 s = 974.432 J
+Rank    Lauf  3: 1688.653 J - 14.82545 W × 10.055183 s = 1539.580 J
+Bitonic Lauf  4: 1134.800 J - 14.82545 W × 9.969723 s = 986.994 J
+Rank    Lauf  4: 1678.610 J - 14.82545 W × 9.997092 s = 1530.399 J
+Bitonic Lauf  5: 1115.566 J - 14.82545 W × 9.987321 s = 967.499 J
+Rank    Lauf  5: 1689.040 J - 14.82545 W × 10.111538 s = 1539.132 J
+Bitonic Lauf  6: 1116.015 J - 14.82545 W × 9.955879 s = 968.415 J
+Rank    Lauf  6: 1687.950 J - 14.82545 W × 10.023773 s = 1539.343 J
+Bitonic Lauf  7: 1113.286 J - 14.82545 W × 10.001467 s = 965.010 J
+Rank    Lauf  7: 1676.080 J - 14.82545 W × 10.028351 s = 1527.405 J
+Bitonic Lauf  8: 1134.001 J - 14.82545 W × 9.988522 s = 985.917 J
+Rank    Lauf  8: 1672.183 J - 14.82545 W × 10.045737 s = 1523.250 J
+Bitonic Lauf  9: 1134.710 J - 14.82545 W × 9.952202 s = 987.164 J
+Rank    Lauf  9: 1684.168 J - 14.82545 W × 10.117238 s = 1534.175 J
+Bitonic Lauf 10: 1141.044 J - 14.82545 W × 10.040592 s = 992.188 J
+Rank    Lauf 10: 1688.398 J - 14.82545 W × 10.084964 s = 1538.884 J
+------------------------------------------------
+
+Konfiguration 20/24
+
+Listenlänge n = 128, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 143.431 J / 10.006062 s = 14.33441 W
+
+Bitonic Lauf  1/10 (R=2710): 1209.203 J brutto in 10.090390 s
+Rank    Lauf  1/10 (R=43361): 2714.846 J brutto in 10.003688 s
+Bitonic Lauf  2/10 (R=2710): 1221.211 J brutto in 10.018432 s
+Rank    Lauf  2/10 (R=43361): 2703.601 J brutto in 10.007649 s
+Bitonic Lauf  3/10 (R=2710): 1238.340 J brutto in 10.052816 s
+Rank    Lauf  3/10 (R=43361): 2692.480 J brutto in 10.010005 s
+Bitonic Lauf  4/10 (R=2710): 1235.157 J brutto in 10.037612 s
+Rank    Lauf  4/10 (R=43361): 2717.105 J brutto in 10.010909 s
+Bitonic Lauf  5/10 (R=2710): 1237.611 J brutto in 10.069166 s
+Rank    Lauf  5/10 (R=43361): 2694.499 J brutto in 10.011236 s
+Bitonic Lauf  6/10 (R=2710): 1244.437 J brutto in 10.042811 s
+Rank    Lauf  6/10 (R=43361): 2701.788 J brutto in 10.012682 s
+Bitonic Lauf  7/10 (R=2710): 1264.362 J brutto in 10.141683 s
+Rank    Lauf  7/10 (R=43361): 2710.177 J brutto in 10.009724 s
+Bitonic Lauf  8/10 (R=2710): 1233.617 J brutto in 10.061830 s
+Rank    Lauf  8/10 (R=43361): 2724.219 J brutto in 10.011956 s
+Bitonic Lauf  9/10 (R=2710): 1246.470 J brutto in 10.044668 s
+Rank    Lauf  9/10 (R=43361): 2713.345 J brutto in 10.011254 s
+Bitonic Lauf 10/10 (R=2710): 1269.851 J brutto in 10.040427 s
+Rank    Lauf 10/10 (R=43361): 2721.122 J brutto in 10.010850 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 153.398 J / 10.004765 s = 15.33249 W
+
+Mittlere Leerlaufleistung: (14.33441 W + 15.33249 W) / 2 = 14.83345 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1209.203 J - 14.83345 W × 10.090390 s = 1059.528 J
+Rank    Lauf  1: 2714.846 J - 14.83345 W × 10.003688 s = 2566.457 J
+Bitonic Lauf  2: 1221.211 J - 14.83345 W × 10.018432 s = 1072.603 J
+Rank    Lauf  2: 2703.601 J - 14.83345 W × 10.007649 s = 2555.153 J
+Bitonic Lauf  3: 1238.340 J - 14.83345 W × 10.052816 s = 1089.222 J
+Rank    Lauf  3: 2692.480 J - 14.83345 W × 10.010005 s = 2543.997 J
+Bitonic Lauf  4: 1235.157 J - 14.83345 W × 10.037612 s = 1086.265 J
+Rank    Lauf  4: 2717.105 J - 14.83345 W × 10.010909 s = 2568.609 J
+Bitonic Lauf  5: 1237.611 J - 14.83345 W × 10.069166 s = 1088.251 J
+Rank    Lauf  5: 2694.499 J - 14.83345 W × 10.011236 s = 2545.998 J
+Bitonic Lauf  6: 1244.437 J - 14.83345 W × 10.042811 s = 1095.467 J
+Rank    Lauf  6: 2701.788 J - 14.83345 W × 10.012682 s = 2553.265 J
+Bitonic Lauf  7: 1264.362 J - 14.83345 W × 10.141683 s = 1113.926 J
+Rank    Lauf  7: 2710.177 J - 14.83345 W × 10.009724 s = 2561.698 J
+Bitonic Lauf  8: 1233.617 J - 14.83345 W × 10.061830 s = 1084.365 J
+Rank    Lauf  8: 2724.219 J - 14.83345 W × 10.011956 s = 2575.707 J
+Bitonic Lauf  9: 1246.470 J - 14.83345 W × 10.044668 s = 1097.473 J
+Rank    Lauf  9: 2713.345 J - 14.83345 W × 10.011254 s = 2564.844 J
+Bitonic Lauf 10: 1269.851 J - 14.83345 W × 10.040427 s = 1120.917 J
+Rank    Lauf 10: 2721.122 J - 14.83345 W × 10.010850 s = 2572.627 J
+------------------------------------------------
+
+Konfiguration 21/24
+
+Listenlänge n = 128, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 148.847 J / 10.004626 s = 14.87782 W
+
+Bitonic Lauf  1/10 (R=2714): 1673.700 J brutto in 10.003124 s
+Rank    Lauf  1/10 (R=5963): 2886.331 J brutto in 10.003056 s
+Bitonic Lauf  2/10 (R=2714): 1696.616 J brutto in 10.067011 s
+Rank    Lauf  2/10 (R=5963): 2914.190 J brutto in 10.003428 s
+Bitonic Lauf  3/10 (R=2714): 1724.586 J brutto in 10.089464 s
+Rank    Lauf  3/10 (R=5963): 2950.336 J brutto in 10.002557 s
+Bitonic Lauf  4/10 (R=2714): 1731.894 J brutto in 10.070616 s
+Rank    Lauf  4/10 (R=5963): 2964.355 J brutto in 10.000937 s
+Bitonic Lauf  5/10 (R=2714): 1721.456 J brutto in 9.985172 s
+Rank    Lauf  5/10 (R=5963): 2969.649 J brutto in 10.001721 s
+Bitonic Lauf  6/10 (R=2714): 1707.523 J brutto in 9.959040 s
+Rank    Lauf  6/10 (R=5963): 2961.675 J brutto in 10.001197 s
+Bitonic Lauf  7/10 (R=2714): 1750.633 J brutto in 10.066693 s
+Rank    Lauf  7/10 (R=5963): 2964.820 J brutto in 10.001558 s
+Bitonic Lauf  8/10 (R=2714): 1735.088 J brutto in 10.022164 s
+Rank    Lauf  8/10 (R=5963): 2994.099 J brutto in 10.000829 s
+Bitonic Lauf  9/10 (R=2714): 1727.948 J brutto in 9.999782 s
+Rank    Lauf  9/10 (R=5963): 2977.397 J brutto in 10.001532 s
+Bitonic Lauf 10/10 (R=2714): 1739.935 J brutto in 10.087651 s
+Rank    Lauf 10/10 (R=5963): 2977.869 J brutto in 10.001166 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 156.451 J / 10.004609 s = 15.63789 W
+
+Mittlere Leerlaufleistung: (14.87782 W + 15.63789 W) / 2 = 15.25786 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1673.700 J - 15.25786 W × 10.003124 s = 1521.074 J
+Rank    Lauf  1: 2886.331 J - 15.25786 W × 10.003056 s = 2733.706 J
+Bitonic Lauf  2: 1696.616 J - 15.25786 W × 10.067011 s = 1543.015 J
+Rank    Lauf  2: 2914.190 J - 15.25786 W × 10.003428 s = 2761.559 J
+Bitonic Lauf  3: 1724.586 J - 15.25786 W × 10.089464 s = 1570.642 J
+Rank    Lauf  3: 2950.336 J - 15.25786 W × 10.002557 s = 2797.718 J
+Bitonic Lauf  4: 1731.894 J - 15.25786 W × 10.070616 s = 1578.238 J
+Rank    Lauf  4: 2964.355 J - 15.25786 W × 10.000937 s = 2811.762 J
+Bitonic Lauf  5: 1721.456 J - 15.25786 W × 9.985172 s = 1569.104 J
+Rank    Lauf  5: 2969.649 J - 15.25786 W × 10.001721 s = 2817.044 J
+Bitonic Lauf  6: 1707.523 J - 15.25786 W × 9.959040 s = 1555.569 J
+Rank    Lauf  6: 2961.675 J - 15.25786 W × 10.001197 s = 2809.078 J
+Bitonic Lauf  7: 1750.633 J - 15.25786 W × 10.066693 s = 1597.037 J
+Rank    Lauf  7: 2964.820 J - 15.25786 W × 10.001558 s = 2812.218 J
+Bitonic Lauf  8: 1735.088 J - 15.25786 W × 10.022164 s = 1582.171 J
+Rank    Lauf  8: 2994.099 J - 15.25786 W × 10.000829 s = 2841.508 J
+Bitonic Lauf  9: 1727.948 J - 15.25786 W × 9.999782 s = 1575.373 J
+Rank    Lauf  9: 2977.397 J - 15.25786 W × 10.001532 s = 2824.795 J
+Bitonic Lauf 10: 1739.935 J - 15.25786 W × 10.087651 s = 1586.019 J
+Rank    Lauf 10: 2977.869 J - 15.25786 W × 10.001166 s = 2825.273 J
+------------------------------------------------
+
+Konfiguration 22/24
+
+Listenlänge n = 256, Batchgröße B = 32
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 149.144 J / 10.005221 s = 14.90662 W
+
+Bitonic Lauf  1/10 (R=2093): 1159.686 J brutto in 9.963984 s
+Rank    Lauf  1/10 (R=79110): 2509.190 J brutto in 10.002647 s
+Bitonic Lauf  2/10 (R=2093): 1143.168 J brutto in 10.046664 s
+Rank    Lauf  2/10 (R=79110): 2523.022 J brutto in 10.007710 s
+Bitonic Lauf  3/10 (R=2093): 1167.445 J brutto in 10.037399 s
+Rank    Lauf  3/10 (R=79110): 2499.495 J brutto in 10.012353 s
+Bitonic Lauf  4/10 (R=2093): 1179.003 J brutto in 9.963948 s
+Rank    Lauf  4/10 (R=79110): 2494.712 J brutto in 10.017261 s
+Bitonic Lauf  5/10 (R=2093): 1188.753 J brutto in 9.941572 s
+Rank    Lauf  5/10 (R=79110): 2501.200 J brutto in 10.017305 s
+Bitonic Lauf  6/10 (R=2093): 1167.867 J brutto in 9.981912 s
+Rank    Lauf  6/10 (R=79110): 2498.611 J brutto in 10.017724 s
+Bitonic Lauf  7/10 (R=2093): 1180.588 J brutto in 9.972329 s
+Rank    Lauf  7/10 (R=79110): 2502.303 J brutto in 10.017072 s
+Bitonic Lauf  8/10 (R=2093): 1169.348 J brutto in 9.913532 s
+Rank    Lauf  8/10 (R=79110): 2497.920 J brutto in 10.017035 s
+Bitonic Lauf  9/10 (R=2093): 1183.040 J brutto in 9.968489 s
+Rank    Lauf  9/10 (R=79110): 2523.200 J brutto in 10.016347 s
+Bitonic Lauf 10/10 (R=2093): 1173.141 J brutto in 9.908930 s
+Rank    Lauf 10/10 (R=79110): 2518.094 J brutto in 10.018466 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 153.267 J / 10.006430 s = 15.31685 W
+
+Mittlere Leerlaufleistung: (14.90662 W + 15.31685 W) / 2 = 15.11173 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1159.686 J - 15.11173 W × 9.963984 s = 1009.113 J
+Rank    Lauf  1: 2509.190 J - 15.11173 W × 10.002647 s = 2358.033 J
+Bitonic Lauf  2: 1143.168 J - 15.11173 W × 10.046664 s = 991.345 J
+Rank    Lauf  2: 2523.022 J - 15.11173 W × 10.007710 s = 2371.788 J
+Bitonic Lauf  3: 1167.445 J - 15.11173 W × 10.037399 s = 1015.762 J
+Rank    Lauf  3: 2499.495 J - 15.11173 W × 10.012353 s = 2348.191 J
+Bitonic Lauf  4: 1179.003 J - 15.11173 W × 9.963948 s = 1028.430 J
+Rank    Lauf  4: 2494.712 J - 15.11173 W × 10.017261 s = 2343.334 J
+Bitonic Lauf  5: 1188.753 J - 15.11173 W × 9.941572 s = 1038.519 J
+Rank    Lauf  5: 2501.200 J - 15.11173 W × 10.017305 s = 2349.821 J
+Bitonic Lauf  6: 1167.867 J - 15.11173 W × 9.981912 s = 1017.023 J
+Rank    Lauf  6: 2498.611 J - 15.11173 W × 10.017724 s = 2347.226 J
+Bitonic Lauf  7: 1180.588 J - 15.11173 W × 9.972329 s = 1029.889 J
+Rank    Lauf  7: 2502.303 J - 15.11173 W × 10.017072 s = 2350.928 J
+Bitonic Lauf  8: 1169.348 J - 15.11173 W × 9.913532 s = 1019.537 J
+Rank    Lauf  8: 2497.920 J - 15.11173 W × 10.017035 s = 2346.545 J
+Bitonic Lauf  9: 1183.040 J - 15.11173 W × 9.968489 s = 1032.399 J
+Rank    Lauf  9: 2523.200 J - 15.11173 W × 10.016347 s = 2371.836 J
+Bitonic Lauf 10: 1173.141 J - 15.11173 W × 9.908930 s = 1023.400 J
+Rank    Lauf 10: 2518.094 J - 15.11173 W × 10.018466 s = 2366.698 J
+------------------------------------------------
+
+Konfiguration 23/24
+
+Listenlänge n = 256, Batchgröße B = 256
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 149.915 J / 10.005114 s = 14.98384 W
+
+Bitonic Lauf  1/10 (R=2090): 1313.679 J brutto in 9.949338 s
+Rank    Lauf  1/10 (R=11822): 2830.969 J brutto in 10.002303 s
+Bitonic Lauf  2/10 (R=2090): 1312.451 J brutto in 10.038247 s
+Rank    Lauf  2/10 (R=11822): 2826.838 J brutto in 10.004489 s
+Bitonic Lauf  3/10 (R=2090): 1329.328 J brutto in 9.948880 s
+Rank    Lauf  3/10 (R=11822): 2840.670 J brutto in 10.003215 s
+Bitonic Lauf  4/10 (R=2090): 1326.852 J brutto in 10.030725 s
+Rank    Lauf  4/10 (R=11822): 2844.876 J brutto in 10.002573 s
+Bitonic Lauf  5/10 (R=2090): 1320.623 J brutto in 9.919245 s
+Rank    Lauf  5/10 (R=11822): 2867.096 J brutto in 10.002109 s
+Bitonic Lauf  6/10 (R=2090): 1342.868 J brutto in 9.983481 s
+Rank    Lauf  6/10 (R=11822): 2875.072 J brutto in 10.002497 s
+Bitonic Lauf  7/10 (R=2090): 1335.351 J brutto in 9.895348 s
+Rank    Lauf  7/10 (R=11822): 2882.348 J brutto in 10.001311 s
+Bitonic Lauf  8/10 (R=2090): 1335.949 J brutto in 9.942172 s
+Rank    Lauf  8/10 (R=11822): 2880.081 J brutto in 10.000639 s
+Bitonic Lauf  9/10 (R=2090): 1362.693 J brutto in 9.936633 s
+Rank    Lauf  9/10 (R=11822): 2895.145 J brutto in 10.000452 s
+Bitonic Lauf 10/10 (R=2090): 1340.807 J brutto in 9.910721 s
+Rank    Lauf 10/10 (R=11822): 2890.853 J brutto in 10.000286 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 152.317 J / 10.004501 s = 15.22485 W
+
+Mittlere Leerlaufleistung: (14.98384 W + 15.22485 W) / 2 = 15.10434 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 1313.679 J - 15.10434 W × 9.949338 s = 1163.401 J
+Rank    Lauf  1: 2830.969 J - 15.10434 W × 10.002303 s = 2679.891 J
+Bitonic Lauf  2: 1312.451 J - 15.10434 W × 10.038247 s = 1160.830 J
+Rank    Lauf  2: 2826.838 J - 15.10434 W × 10.004489 s = 2675.727 J
+Bitonic Lauf  3: 1329.328 J - 15.10434 W × 9.948880 s = 1179.057 J
+Rank    Lauf  3: 2840.670 J - 15.10434 W × 10.003215 s = 2689.578 J
+Bitonic Lauf  4: 1326.852 J - 15.10434 W × 10.030725 s = 1175.345 J
+Rank    Lauf  4: 2844.876 J - 15.10434 W × 10.002573 s = 2693.794 J
+Bitonic Lauf  5: 1320.623 J - 15.10434 W × 9.919245 s = 1170.799 J
+Rank    Lauf  5: 2867.096 J - 15.10434 W × 10.002109 s = 2716.021 J
+Bitonic Lauf  6: 1342.868 J - 15.10434 W × 9.983481 s = 1192.074 J
+Rank    Lauf  6: 2875.072 J - 15.10434 W × 10.002497 s = 2723.991 J
+Bitonic Lauf  7: 1335.351 J - 15.10434 W × 9.895348 s = 1185.888 J
+Rank    Lauf  7: 2882.348 J - 15.10434 W × 10.001311 s = 2731.285 J
+Bitonic Lauf  8: 1335.949 J - 15.10434 W × 9.942172 s = 1185.779 J
+Rank    Lauf  8: 2880.081 J - 15.10434 W × 10.000639 s = 2729.028 J
+Bitonic Lauf  9: 1362.693 J - 15.10434 W × 9.936633 s = 1212.607 J
+Rank    Lauf  9: 2895.145 J - 15.10434 W × 10.000452 s = 2744.095 J
+Bitonic Lauf 10: 1340.807 J - 15.10434 W × 9.910721 s = 1191.112 J
+Rank    Lauf 10: 2890.853 J - 15.10434 W × 10.000286 s = 2739.805 J
+------------------------------------------------
+
+Konfiguration 24/24
+
+Listenlänge n = 256, Batchgröße B = 2048
+
+Leerlauf vorher: 30 s warten, dann 10 s messen
+Leerlauf vorher: 148.330 J / 10.004283 s = 14.82665 W
+
+Bitonic Lauf  1/10 (R=1810): 2259.825 J brutto in 10.024996 s
+Rank    Lauf  1/10 (R=1520): 2976.194 J brutto in 10.005049 s
+Bitonic Lauf  2/10 (R=1810): 2249.130 J brutto in 10.023253 s
+Rank    Lauf  2/10 (R=1520): 2987.472 J brutto in 10.005212 s
+Bitonic Lauf  3/10 (R=1810): 2261.157 J brutto in 10.002035 s
+Rank    Lauf  3/10 (R=1520): 2992.191 J brutto in 10.004853 s
+Bitonic Lauf  4/10 (R=1810): 2270.972 J brutto in 10.001775 s
+Rank    Lauf  4/10 (R=1520): 3031.585 J brutto in 10.004749 s
+Bitonic Lauf  5/10 (R=1810): 2275.599 J brutto in 10.002298 s
+Rank    Lauf  5/10 (R=1520): 3014.032 J brutto in 10.006303 s
+Bitonic Lauf  6/10 (R=1810): 2282.605 J brutto in 10.001565 s
+Rank    Lauf  6/10 (R=1520): 3015.743 J brutto in 10.005358 s
+Bitonic Lauf  7/10 (R=1810): 2288.005 J brutto in 9.998885 s
+Rank    Lauf  7/10 (R=1520): 3018.863 J brutto in 10.006403 s
+Bitonic Lauf  8/10 (R=1810): 2291.200 J brutto in 9.999729 s
+Rank    Lauf  8/10 (R=1520): 3018.694 J brutto in 10.006092 s
+Bitonic Lauf  9/10 (R=1810): 2295.425 J brutto in 10.000777 s
+Rank    Lauf  9/10 (R=1520): 3051.737 J brutto in 10.005861 s
+Bitonic Lauf 10/10 (R=1810): 2291.413 J brutto in 9.999672 s
+Rank    Lauf 10/10 (R=1520): 3029.780 J brutto in 10.005847 s
+
+Leerlauf nachher: 30 s warten, dann 10 s messen
+Leerlauf nachher: 154.800 J / 10.004165 s = 15.47356 W
+
+Mittlere Leerlaufleistung: (14.82665 W + 15.47356 W) / 2 = 15.15010 W
+
+Nettoenergie = Bruttoenergie - mittlere Leerlaufleistung * Zählerintervall
+
+Bitonic Lauf  1: 2259.825 J - 15.15010 W × 10.024996 s = 2107.945 J
+Rank    Lauf  1: 2976.194 J - 15.15010 W × 10.005049 s = 2824.616 J
+Bitonic Lauf  2: 2249.130 J - 15.15010 W × 10.023253 s = 2097.277 J
+Rank    Lauf  2: 2987.472 J - 15.15010 W × 10.005212 s = 2835.892 J
+Bitonic Lauf  3: 2261.157 J - 15.15010 W × 10.002035 s = 2109.625 J
+Rank    Lauf  3: 2992.191 J - 15.15010 W × 10.004853 s = 2840.616 J
+Bitonic Lauf  4: 2270.972 J - 15.15010 W × 10.001775 s = 2119.444 J
+Rank    Lauf  4: 3031.585 J - 15.15010 W × 10.004749 s = 2880.012 J
+Bitonic Lauf  5: 2275.599 J - 15.15010 W × 10.002298 s = 2124.063 J
+Rank    Lauf  5: 3014.032 J - 15.15010 W × 10.006303 s = 2862.435 J
+Bitonic Lauf  6: 2282.605 J - 15.15010 W × 10.001565 s = 2131.080 J
+Rank    Lauf  6: 3015.743 J - 15.15010 W × 10.005358 s = 2864.161 J
+Bitonic Lauf  7: 2288.005 J - 15.15010 W × 9.998885 s = 2136.521 J
+Rank    Lauf  7: 3018.863 J - 15.15010 W × 10.006403 s = 2867.265 J
+Bitonic Lauf  8: 2291.200 J - 15.15010 W × 9.999729 s = 2139.703 J
+Rank    Lauf  8: 3018.694 J - 15.15010 W × 10.006092 s = 2867.101 J
+Bitonic Lauf  9: 2295.425 J - 15.15010 W × 10.000777 s = 2143.912 J
+Rank    Lauf  9: 3051.737 J - 15.15010 W × 10.005861 s = 2900.147 J
+Bitonic Lauf 10: 2291.413 J - 15.15010 W × 9.999672 s = 2139.917 J
+Rank    Lauf 10: 3029.780 J - 15.15010 W × 10.005847 s = 2878.190 J
+------------------------------------------------
