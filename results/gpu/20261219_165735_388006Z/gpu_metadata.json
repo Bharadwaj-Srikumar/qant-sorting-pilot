@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-19T16:57:35.388006+00:00",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "gpu_uuid": "GPU-0509eedf-bf23-13f9-7222-5911e4f09b93",
+  "driver": "590.48.01",
+  "power_limit_w": 320.0,
+  "python": "3.13.18",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "input_file": "gpu_inputs.npz",
+  "input_seed": 20261231,
+  "input_sha256": "76d65be09e6ff2e6f57d9bd902e96d7303877b3ecfb5dbbc962421d72060e94a",
+  "source_sha256": "3c16e6db68145b8a97dc19b7f5e5084f4a8e6211ad9a9d3cdf69a7b4515dd86d",
+  "allocation_note": "HS Bochum JupyterHub GPU server: exclusive per administrator",
+  "energy_source": "nvmlDeviceGetTotalEnergyConsumption (mJ)",
+  "diagnostic_interval_ms": 100,
+  "list_lengths": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "lists_per_length": 2048,
+  "batch_selection": "First B unique rows per list length",
+  "batch_sizes": [
+    32,
+    256,
+    2048
+  ],
+  "order": [
+    "bitonic",
+    "rank"
+  ],
+  "rounds": 10,
+  "target_seconds": 10,
+  "minimum_seconds": 5,
+  "discarded_warmup_rounds": 2,
+  "idle_seconds": 10,
+  "settle_seconds": 30
+}
